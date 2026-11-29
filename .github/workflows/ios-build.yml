@@ -1,18 +1,25 @@
-# Widdyou iOS — unsigned build check (no signing, no store upload)
+# Widdyou iOS — unsigned build check + signed TestFlight upload
 # Runs on the free macOS runner of this PUBLIC repo (oracle77/widdyou).
 # Linux cannot build Xcode projects, so this is the build verification path.
 #
-# What it proves: the Capacitor iOS project (app/ios) compiles for both
-# the iOS Simulator and a real device slice, with the bundled www/ web app.
-# What it does NOT do: sign, archive for distribution, or upload anywhere.
-# An unsigned .app cannot be installed on a physical iPhone.
+# Job "build" (push/PR): proves the Capacitor iOS project (app/ios)
+# compiles for both the iOS Simulator and a real device slice, with the
+# bundled www/ web app. Unsigned: the .app cannot be installed on a phone.
 #
-# To turn this into a signed TestFlight/App Store build, see
-# app/ios/SIGNING.md — that is the user's part (Apple Developer account,
-# certificate + provisioning profile as repo secrets). Do NOT commit
-# certificates or profiles to the repo.
+# Job "archive-and-upload" (workflow_dispatch only — manual trigger):
+# signed archive with the App Store Connect API key (repo Secrets, never
+# committed) + export .ipa + upload to App Store Connect. Needs the app
+# record in App Store Connect (created 2026-11-29, app ID 6840532189) and
+# the shared scheme app/ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme.
+# First upload is version 1.0 (build 1); bump the build number before
+# re-uploading the same version.
+#
+# Secrets (repo Settings → Secrets and variables → Actions):
+#   APPLE_TEAM_ID, APP_STORE_CONNECT_API_KEY_ID,
+#   APP_STORE_CONNECT_API_ISSUER_ID, APP_STORE_CONNECT_API_KEY_BASE64
+# See app/ios/SIGNING.md for how they were created.
 
-name: iOS build (unsigned)
+name: iOS build
 
 on:
   push:
@@ -105,3 +112,64 @@ jobs:
           path: /Users/runner/Library/Developer/Xcode/DerivedData/App-*/Build/Products/Debug-iphonesimulator/App.app
           if-no-files-found: warn
           retention-days: 7
+
+  archive-and-upload:
+    name: Signed archive + upload to App Store Connect
+    runs-on: macos-15
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install JS dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Sync web assets into the native projects
+        working-directory: app
+        run: ./scripts/sync-web.sh
+
+      - name: Restore App Store Connect API key
+        run: |
+          printf '%s' "${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}" | base64 -d > /tmp/AuthKey.p8
+          test -s /tmp/AuthKey.p8
+
+      # Signed archive — automatic signing via the API key. Needs the
+      # shared scheme (xcshareddata/xcschemes/App.xcscheme) and the app
+      # record in App Store Connect.
+      - name: Archive (signed)
+        working-directory: app
+        run: |
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -sdk iphoneos \
+            -configuration Release \
+            -archivePath build/Widdyou.xcarchive \
+            -authenticationKeyPath /tmp/AuthKey.p8 \
+            -authenticationKeyID ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }} \
+            -authenticationKeyIssuerID ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }} \
+            DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} \
+            CODE_SIGN_STYLE=Automatic
+
+      - name: Export .ipa
+        working-directory: app
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath build/Widdyou.xcarchive \
+            -exportPath build/ipa \
+            -exportOptionsPlist ExportOptions.plist
+
+      - name: Upload to App Store Connect
+        working-directory: app
+        run: |
+          xcrun altool --upload-app -f build/ipa/Widdyou.ipa -t ios \
+            --apiKey ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }} \
+            --apiIssuer ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
