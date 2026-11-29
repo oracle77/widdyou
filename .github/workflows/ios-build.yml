@@ -140,6 +140,9 @@ jobs:
         run: |
           printf '%s' "${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}" | base64 -d > /tmp/AuthKey.p8
           test -s /tmp/AuthKey.p8
+          # altool only looks for the key in fixed locations — put a copy there.
+          mkdir -p ~/.appstoreconnect/private_keys
+          cp /tmp/AuthKey.p8 ~/.appstoreconnect/private_keys/AuthKey_${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}.p8
 
       # Signed archive — automatic signing via the API key. Needs the
       # shared scheme (xcshareddata/xcschemes/App.xcscheme) and the app
@@ -175,6 +178,11 @@ jobs:
       - name: Upload to App Store Connect
         working-directory: app
         run: |
-          xcrun altool --upload-app -f build/ipa/Widdyou.ipa -t ios \
+          # The exported .ipa is named after the Xcode target (App.ipa),
+          # not the display name — pick up whatever .ipa the export made.
+          ls -l build/ipa/
+          IPA=$(ls build/ipa/*.ipa | head -1)
+          test -n "$IPA"
+          xcrun altool --upload-app -f "$IPA" -t ios \
             --apiKey ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }} \
             --apiIssuer ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
