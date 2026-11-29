@@ -121,6 +121,17 @@ jobs:
       - name: Check out
         uses: actions/checkout@v5
 
+      - name: Select Xcode 26
+        # App Store Connect rejects uploads built with older SDKs:
+        # iOS 26 SDK (Xcode 26+) is required since late 2026.
+        run: |
+          ls -d /Applications/Xcode_*.app
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          test -n "$XCODE"
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
       - name: Set up Node.js 22
         uses: actions/setup-node@v5
         with:
