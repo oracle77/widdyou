@@ -609,6 +609,8 @@
       .modal-back.open{display:grid;}
       .modal{background:var(--card);color:var(--ink);border-radius:20px;max-width:420px;width:100%;padding:24px;box-shadow:var(--shadow);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
       .photo-hint{font-size:.85rem;line-height:1.6;color:var(--green-deep);background:var(--green-soft);border:1.5px dashed var(--green);border-radius:12px;padding:10px 12px;margin:10px 0 0;}
+      /* file picker inputs must stay rendered (never display:none): iOS Safari silently ignores programmatic .click() on a display:none file input, so the picker never opens. Visually hidden only. */
+      .file-picker-input{position:absolute!important;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;}
       .modal h3{font-family:"Jua",sans-serif;font-weight:400;font-size:1.25rem;margin:0 0 10px;}
       .modal p{line-height:1.7;font-size:.93rem;margin:0 0 18px;color:var(--ink-soft);}
       .particle{
@@ -805,7 +807,7 @@
               <button class="btn" id="photoUploadBtn" type="button">내 반려동물 사진·영상 올리기</button>
               <button class="btn ghost" id="photoRemoveBtn" type="button" style="display:none;">친구 사진·영상 지우기</button>
             </div>
-            <input id="photoInput" type="file" accept="image/*,video/*" hidden aria-label="반려동물 사진 또는 영상 선택" />
+            <input id="photoInput" class="file-picker-input" type="file" accept="image/*,video/*" aria-label="반려동물 사진 또는 영상 선택" />
             <div class="photo-actions" style="margin-top:10px;">
               <button class="btn ghost" id="petDeleteBtn" type="button" style="display:none;">이 친구 프로필 지우기</button>
             </div>
@@ -983,7 +985,7 @@
                 <span class="reward-note" id="mediaCountNote" style="margin-bottom:0;">보관된 추억 0개</span>
               </div>
               <p class="sub" id="mediaPetNote" style="margin-top:-6px;">새로 추가하는 사진·영상은 지금 선택한 친구의 보관함에 쌓여요.</p>
-              <input id="mediaInput" type="file" accept="image/*,video/*" multiple hidden aria-label="추억 사진 또는 영상 선택" />
+              <input id="mediaInput" class="file-picker-input" type="file" accept="image/*,video/*" multiple aria-label="추억 사진 또는 영상 선택" />
               <div class="media-grid" id="mediaGrid">
                 <div class="empty-note">아직 보관한 사진·영상이 없어요.<br />'사진·영상 추가하기'로 첫 추억을 남겨보세요.</div>
               </div>
@@ -1143,7 +1145,7 @@
               <button class="btn coral" id="backupExportBtn" type="button">백업 파일 내보내기 (.json)</button>
               <button class="btn ghost" id="backupImportBtn" type="button">백업 파일 가져오기</button>
             </div>
-            <input id="backupImportInput" type="file" accept=".json,application/json" hidden aria-label="백업 파일 선택" />
+            <input id="backupImportInput" class="file-picker-input" type="file" accept=".json,application/json" aria-label="백업 파일 선택" />
             <p class="backup-note" id="backupPremiumNote">프리미엄 구매 상태는 백업 파일에 포함되지 않아요. 프리미엄은 네이티브 출시 후 스토어 구매 복원으로 연결됩니다.</p>
           </div>
 
@@ -1245,7 +1247,7 @@
         <input id="newPetName" type="text" maxlength="10" placeholder="예: 몽이" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:.95rem;background:var(--card);color:var(--ink);" />
         <span class="field-label">어떤 친구인가요?</span>
         <div class="species-grid" id="newPetSpeciesGrid" role="group" aria-label="새 친구 종류 선택"></div>
-        <p class="photo-hint" id="photoPickerHint" style="display:none;">등록하기를 누르면 사진·영상 선택창이 열려요.</p>
+        <p class="photo-hint" id="photoPickerHint" style="display:none;">사진·영상 선택창이 열려요. 사진을 고른 뒤 등록하기를 눌러주세요.</p>
         <span class="field-label" id="newProfileLabel">친구 프로필 (선택) — AI 대화와 음성에만 쓰여요</span>
         <div class="profile-grid">
           <label><span class="profile-field-label" data-profile-label="gender">성별</span>
@@ -2055,7 +2057,7 @@
           setText("#premiumCloseBtn", L3("확인했어요", "Got it", "わかりました"));
           setText("#petModalTitle", L3("새 친구 등록하기", "Add a new companion", "新しい友だちを登録する"));
           setText("#petCreateBtn", L3("등록하기", "Add", "登録する"));
-          setText("#photoPickerHint", L3("등록하기를 누르면 사진·영상 선택창이 열려요.", "Tap Register and the photo · video picker will open.", "「登録する」を押すと写真・動画の選択画面が開きます。", "按下「新增」後會開啟照片·影片選擇畫面。", "撳「新增」之後會開啟相片·影片選擇畫面。"));
+          setText("#photoPickerHint", L3("사진·영상 선택창이 열려요. 사진을 고른 뒤 등록하기를 눌러주세요.", "The photo · video picker will open. Pick a photo, then tap Register.", "写真・動画の選択画面が開きます。写真を選んでから「登録する」を押してください。", "會開啟照片·影片選擇畫面。選好照片後，請按下「新增」。", "會開啟相片·影片選擇畫面。選好相片後，請撳「新增」。"));
           setText("#petCancelBtn", L3("취소", "Cancel", "キャンセル"));
           setText("#mediaCloseBtn", L3("닫기", "Close", "閉じる"));
           var LANG_LABELS = {"ko":"한국어","en":"English","ja":"日本語","zh-TW":"繁體中文（台灣）","zh-HK":"繁體中文（香港）"};
@@ -3386,6 +3388,10 @@
           toast(currentLang === "ko" ? target.petName + euroParticle(target.petName) + " 전환했어요. 이 친구의 기록이 따로 쌓여요." : L3("", "Switched to " + target.petName + ". Their records are kept separately.", target.petName + "に切り替えました。この友だちの記録は別々にたまります。", "已切換到 " + target.petName + "。這位朋友的記錄會分開累積。"));
         }
         var newPetSpecies = "cat";
+        /* photo picked from the new-pet modal is stashed here until the pet is created,
+           so it attaches to the NEW pet (not the currently active one) */
+        var pendingNewPetPhoto = null;
+        var photoPickForNewPet = false;
         function renderNewPetSpecies(){
           var grid = $("newPetSpeciesGrid");
           grid.innerHTML = "";
@@ -3396,7 +3402,19 @@
             b.className = "species-btn";
             b.setAttribute("aria-pressed", newPetSpecies === key ? "true" : "false");
             b.innerHTML = sp.icon + "<span>" + sp.label + "</span>";
-            b.addEventListener("click", function(){ newPetSpecies = key; renderNewPetSpecies(); });
+            b.addEventListener("click", function(){
+              if (key === "photo"){
+                /* open the picker right on the tap, inside the user gesture:
+                   mobile Safari ignores a deferred .click() after the modal closes */
+                photoPickForNewPet = true;
+                pendingNewPetPhoto = null;
+                $("photoInput").click();
+              } else {
+                pendingNewPetPhoto = null;
+                photoPickForNewPet = false;
+              }
+              newPetSpecies = key; renderNewPetSpecies();
+            });
             grid.appendChild(b);
           });
           var hint = $("photoPickerHint");
@@ -3406,16 +3424,19 @@
         function openPetModal(){
           petModalLastFocus = document.activeElement;
           newPetSpecies = "cat";
+          pendingNewPetPhoto = null;
+          photoPickForNewPet = false;
           $("newPetName").value = "";
           renderNewPetSpecies();
           $("petModal").classList.add("open");
           $("newPetName").focus();
         }
         function closePetModal(){
+          photoPickForNewPet = false;
           $("petModal").classList.remove("open");
           if (petModalLastFocus && petModalLastFocus.focus) petModalLastFocus.focus();
         }
-        $("petCancelBtn").addEventListener("click", closePetModal);
+        $("petCancelBtn").addEventListener("click", function(){ pendingNewPetPhoto = null; closePetModal(); });
         $("petModal").addEventListener("click", function(e){ if (e.target === this) closePetModal(); });
         $("petCreateBtn").addEventListener("click", function(){
           var name = $("newPetName").value.trim();
@@ -3438,7 +3459,15 @@
           refreshAll();
           saveState();
           toast(currentLang === "ko" ? name + iGa(name) + " 등록됐어요!" : L3("", name + " was added!", name + "が登録されました！", name + " 已註冊！"));
-          if (newPetSpecies === "photo") $("photoInput").click();
+          if (newPetSpecies === "photo"){
+            photoPickForNewPet = false;
+            if (pendingNewPetPhoto){
+              var picked = pendingNewPetPhoto; pendingNewPetPhoto = null;
+              handleMediaFiles([picked], true);
+            } else {
+              $("photoInput").click();
+            }
+          }
         });
         $("petDeleteBtn").addEventListener("click", function(){
           if (pets.length <= 1) return;
@@ -3911,6 +3940,17 @@
         /* pet photo/video (stage) */
         $("photoUploadBtn").addEventListener("click", function(){ $("photoInput").click(); });
         $("photoInput").addEventListener("change", function(){
+          if (photoPickForNewPet){
+            /* picked from the new-pet modal: stash it, the new pet does not exist yet */
+            photoPickForNewPet = false;
+            pendingNewPetPhoto = (this.files && this.files[0]) || null;
+            this.value = "";
+            var hint = $("photoPickerHint");
+            if (hint && pendingNewPetPhoto){
+              hint.textContent = L3("선택한 사진·영상: ", "Selected photo/video: ", "選んだ写真・動画：", "已選照片·影片：", "已選相片·影片：") + pendingNewPetPhoto.name + L3(" — 등록하기를 눌러주세요.", " — now tap Register.", " — 「登録する」を押してください。", " — 請按下「新增」。", " — 請撳「新增」。");
+            }
+            return;
+          }
           handleMediaFiles(this.files, true);
           this.value = "";
         });
