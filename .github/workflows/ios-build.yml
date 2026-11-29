@@ -153,6 +153,7 @@ jobs:
             -sdk iphoneos \
             -configuration Release \
             -archivePath build/Widdyou.xcarchive \
+            -allowProvisioningUpdates \
             -authenticationKeyPath /tmp/AuthKey.p8 \
             -authenticationKeyID ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }} \
             -authenticationKeyIssuerID ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }} \
