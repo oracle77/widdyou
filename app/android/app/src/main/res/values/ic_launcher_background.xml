@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tori green from the AppIcon master (iOS AppIcon-1024.png corner pixel) -->
+    <color name="ic_launcher_background">#3E7D4E</color>
+</resources>

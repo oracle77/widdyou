@@ -1,2 +1,16 @@
 node_modules/
 .DS_Store
+
+# Android (2A worker) — generated / local-only
+www/
+deps-maven/
+deps-lock.txt
+build/
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/*.iml
+*.keystore
+*.jks

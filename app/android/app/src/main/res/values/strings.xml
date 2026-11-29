@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Widdyou</string>
+    <string name="title_activity_main">Widdyou</string>
+    <string name="package_name">com.widdyou.app</string>
+    <string name="custom_url_scheme">com.widdyou.app</string>
+</resources>
