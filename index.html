@@ -86,19 +86,16 @@
       .pill svg{width:18px;height:18px;flex:none;}
       .pill b{font-size:1rem;}
       .wallet-note{font-size:.82rem;line-height:1.6;color:var(--ink-soft);margin:0 0 14px;}
-      .lang-switch{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px;}
-      .lang-switch button{border:none;background:transparent;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;color:var(--ink-soft);min-height:2.5rem;}
-      .lang-switch button[aria-pressed="true"]{background:var(--green);color:#fff;}
+      .lang-picker{position:relative;flex:none;margin-left:auto;}
+      .lang-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;color:var(--ink-soft);min-height:2.75rem;cursor:pointer;}
+      .lang-btn .lang-caret{font-size:.75rem;line-height:1;}
+      .lang-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:190px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px;box-shadow:var(--shadow);z-index:60;}
+      .lang-menu[hidden]{display:none;}
+      .lang-menu button{display:flex;width:100%;align-items:center;gap:8px;border:none;background:transparent;border-radius:10px;padding:10px 12px;font-weight:700;font-size:.9rem;color:var(--ink-soft);text-align:left;min-height:2.75rem;cursor:pointer;}
+      .lang-menu button[aria-checked="true"]{background:var(--green);color:#fff;}
+      .lang-menu button[aria-checked="true"]::after{content:"✓";margin-left:auto;}
       .human-note{font-size:.82rem;line-height:1.65;color:var(--ink-soft);margin:10px 0 0;background:var(--sun-soft);border:1.5px dashed var(--sun);border-radius:12px;padding:10px 12px;}
       .sync-note{font-size:.84rem;line-height:1.6;color:var(--ink);margin:14px 0 0;background:var(--coral-soft);border:1.5px dashed var(--coral);border-radius:12px;padding:12px 14px;}
-      /* ---------- narrow screens: first-screen rhythm ---------- */
-      @media (max-width:640px){
-        .lang-switch{display:grid;grid-template-columns:repeat(6,1fr);width:100%;border-radius:18px;padding:6px;gap:6px;}
-        .lang-switch button{border-radius:12px;padding:8px 4px;text-align:center;min-height:2.75rem;}
-        .lang-switch button:nth-child(-n+3){grid-column:span 2;}
-        .lang-switch button:nth-child(n+4){grid-column:span 3;}
-      }
-
       /* ---------- layout ---------- */
       .layout{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start;}
       @media (max-width:860px){ .layout{grid-template-columns:1fr;} }
@@ -635,12 +632,15 @@
             <p id="brandSub">나를 돌보면, 친구도 함께 자라요</p>
           </div>
         </div>
-        <div class="lang-switch" role="group" aria-label="Language / 언어 / 言語 / 語言" id="langSwitch">
-          <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
-          <button type="button" data-lang="en" aria-pressed="false">English</button>
-          <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
-          <button type="button" data-lang="zh-TW" aria-pressed="false">繁體中文（台灣）</button>
-          <button type="button" data-lang="zh-HK" aria-pressed="false">繁體中文（香港）</button>
+        <div class="lang-picker" id="langPicker">
+          <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"><span id="langBtnLabel">한국어</span><span class="lang-caret" aria-hidden="true">⌄</span></button>
+          <div class="lang-menu" id="langMenu" role="menu" aria-label="Language / 언어 / 言語 / 語言" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-lang="ko">한국어</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="en">English</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="ja">日本語</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="zh-TW">繁體中文（台灣）</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="zh-HK">繁體中文（香港）</button>
+          </div>
         </div>
         <div class="wallet" aria-label="보유 재화">
           <span class="pill">
@@ -1300,7 +1300,19 @@
         /* ================= i18n (ko / en / ja) ================= */
         var LANG_KEY = "pogeun-dungji-lang";
         var currentLang = "ko";
-        try { var savedLang = window.localStorage.getItem(LANG_KEY); if (savedLang === "en" || savedLang === "ja" || savedLang === "ko" || savedLang === "zh-TW" || savedLang === "zh-HK") currentLang = savedLang; } catch (e) {}
+        function detectLang(){
+          var nav = "";
+          try { nav = (window.navigator.language || window.navigator.userLanguage || "").toLowerCase(); } catch (e) {}
+          if (nav.indexOf("ko") === 0) return "ko";
+          if (nav.indexOf("ja") === 0) return "ja";
+          if (nav.indexOf("zh-hk") === 0 || nav.indexOf("zh-mo") === 0 || nav.indexOf("zh-hant-hk") === 0 || nav.indexOf("zh-hant-mo") === 0) return "zh-HK";
+          if (nav.indexOf("zh") === 0) return "zh-TW";
+          if (nav.indexOf("en") === 0) return "en";
+          return "ko";
+        }
+        var hasSavedLang = false;
+        try { var savedLang = window.localStorage.getItem(LANG_KEY); if (savedLang === "en" || savedLang === "ja" || savedLang === "ko" || savedLang === "zh-TW" || savedLang === "zh-HK") { currentLang = savedLang; hasSavedLang = true; } } catch (e) {}
+        if (!hasSavedLang) currentLang = detectLang();
         var ZH_DICT = {"tw": {" (사진·영상 모드에서는 꾸미기가 겹쳐 보이지 않아요)": "（照片·影片模式下，裝扮不會重疊顯示）", " / ": " / ", " / 최대 ": " / 上限 ", " · 이 기기에만 저장돼요": " · 只儲存在這台裝置", " · 이 친구로 전환": " · 切換到這位朋友", " · 지금 보고 있는 친구": " · 目前正在查看的朋友", " — 상점에서 꾸며보세요.": " — 到商店裝扮一下吧。", " 구매 완료!": " 購買完成！", " 내보내기 — 가족에게 파일로 직접 보내기": " 匯出 — 直接以檔案傳給家人", " 사람 친구 일러스트": " 人類朋友插圖", " 사진": " 照片", " 영상 — 재생과 정지는 영상의 버튼으로 할 수 있어요": " 影片 — 可用影片的按鈕播放或暫停", " 외 ": " 等另有 ", " 지우기": " 刪除", " 친구 일러스트": " 朋友插圖", " 친구로 두기": " 設為朋友", " 친구와 함께해요.": " 陪在你身邊。", " 코인": " 金幣", " 크게 보기": " 放大查看", " 패턴이 선택됐어요. 시작 버튼을 눌러보세요.": " 模式已選擇。按下開始按鈕吧。", " 프로필과 보관함 사진·영상을 함께 지웠어요.": " 的個人檔案與收藏盒照片·影片已一併刪除。", " 프로필을 지울까요?": " 要刪除這個個人檔案嗎？", " 프로필을 지웠어요. 사진·영상은 보관함 '전체 보기'에 그대로 남아 있어요.": " 的個人檔案已刪除。照片·影片仍保留在收藏盒的「全部檢視」中。", " 회 진행 중…": " 次進行中…", "+ 친구 추가": "+ 新增朋友", ": 사진·영상 파일만 추가할 수 있어요": "：只能新增照片·影片檔案", ": 저장에 실패했어요. 기기 저장 공간을 확인하고 다시 시도해 주세요": "：儲存失敗。請確認裝置的儲存空間後再試一次", ": 파일이 너무 커요 (": "：檔案太大了（", "Widdyou 마음 일기 — ": "Widdyou 心情日記 — 與 ", "Widdyou 백업 파일이 아니거나, 읽을 수 없는 파일이에요. 기존 기록은 그대로 두었어요.": "這不是 Widdyou 的備份檔案，或檔案無法讀取。原有記錄保持不變。", "Widdyou-일기.txt": "Widdyou-日記.txt", "가족에게 보냈어요. ": "已傳送給家人。", "개": " 個", "건도 실패했어요.": " 件也失敗了。", "그대로 두기": "保持不變", "기록": "記錄", "기록 (기분·일기·성장일기): ": "記錄（心情·日記·成長日記）：", "기록은 이 기기에만 저장돼요. 백업 파일을 만들어 직접 보관해 두면, 기기를 바꾸거나 브라우저 데이터가 지워져도 그 파일로 다시 복원할 수 있어요. 백업 파일도 서버로 전송되지 않고, 여러분이 고른 곳에만 저장돼요.": "記錄只儲存在這台裝置上。建立備份檔案並自行保管好，日後即使更換裝置或瀏覽器資料被清除，也能用該檔案還原。備份檔案同樣不會傳送到伺服器，只會儲存在你選擇的地方。", "기록했어요. 오늘 보상은 3회까지라 이번엔 기록만 저장돼요.": "已記錄。今日獎勵最多 3 次，這次只儲存記錄。", "기분: ": "心情：", "날짜 정보 없음": "沒有日期資訊", "내보내기": "匯出", "내보낸 날짜: ": "匯出日期：", "내쉬기": "吐氣", "다시 불러오기": "重新載入", "닫기": "關閉", "더 새로운 버전의 Widdyou에서 만든 백업 파일이에요. 앱을 최신 상태로 맞춘 뒤 다시 시도해 주세요. 기존 기록은 그대로 두었어요.": "這是由較新版本的 Widdyou 建立的備份檔案。請先將 App 更新到最新狀態再試一次。原有記錄保持不變。", "덮어쓰고 복원하기": "覆蓋並還原", "들이쉬기": "吸氣", "등록하기": "新增", "마지막 백업 후 30일이 지났어요. <b>기기 변경 전 백업해두세요.</b> 그사이 새 기록과 추억이 쌓였을 거예요.": "距離上次備份已超過 30 天。<b>更換裝置前請先備份。</b>這段期間應該累積了新的記錄和回憶。", "마지막 백업: ": "上次備份：", "말없이 기록만 남겼어요. 그것도 충분해요.": "沒有留下文字，只留下了記錄。這樣也很好。", "먼저 오늘의 기분을 골라주세요.": "請先選擇今天的心情。", "먼저 일기를 한 편 써주세요.": "請先寫一篇日記。", "명": " 位", "목표 내용을 입력해 주세요.": "請輸入目標內容。", "목표 완료! 오늘 보상 3개는 다 받아서 이번엔 완료 표시만 돼요.": "目標完成！今日的 3 個獎勵已領完，這次只標記完成。", "목표가 추가됐어요.": "已新增目標。", "목표를 해제해 보상(XP -8 · 코인 -4)이 회수됐어요.": "已取消目標，獎勵（XP -8 · 金幣 -4）已被收回。", "반려동물 사진": "寵物照片", "백업 · 복원": "備份 · 還原", "백업 비밀번호": "備份密碼", "백업 비밀번호 (선택)": "備份密碼（選填）", "백업 파일 가져오기": "匯入備份檔案", "백업 파일 내보내기 (.json)": "匯出備份檔案（.json）", "백업 파일 선택": "選擇備份檔案", "백업 파일을 내보냈어요. 기기 변경 전에 안전한 곳에 보관해 주세요.": "備份檔案已匯出。更換裝置前，請把它保管在安全的地方。", "백업 파일을 만들지 못했어요. 저장 공간을 확인하고 다시 시도해 주세요.": "無法建立備份檔案。請確認儲存空間後再試一次。", "백업 파일이 손상됐거나 내용이 바뀌었어요 (무결성 검사 실패). 기존 기록은 그대로 두었어요.": "備份檔案已損壞或內容被更改（完整性檢查失敗）。原有記錄保持不變。", "백업을 복원했어요. 친구·코인·기록·사진이 백업 시점으로 돌아왔어요.": "備份已還原。朋友·金幣·記錄·照片已回到備份時的狀態。", "보관함에서 지웠어요.": "已從收藏盒刪除。", "보관함에서 지웠어요. 친구로 둔 항목이라 기본 모습으로 돌아갔어요.": "已從收藏盒刪除。由於這是設為朋友的項目，已恢復為預設樣子。", "보관함을 불러오지 못했어요. 브라우저 저장소가 막혀 있거나 일시적인 오류일 수 있어요.<br />": "無法載入收藏盒。瀏覽器儲存空間可能被封鎖，或發生暫時性錯誤。<br />", "보기": "查看", "복원에 실패했어요. 기기 저장 공간을 확인하고 다시 시도해 주세요.": "還原失敗。請確認裝置的儲存空間後再試一次。", "복원하면 지금 이 기기의 기록이 백업 내용으로 덮어써져요. 걱정되면 먼저 현재 데이터를 백업해 두세요.": "還原後，這台裝置目前的記錄會被備份內容覆蓋。如有疑慮，請先備份目前的資料。", "복호화하고 계속": "解密並繼續", "비밀번호가 틀리거나 파일이 손상됐어요. 기존 기록은 그대로 두었어요.": "密碼錯誤，或檔案已損壞。原有記錄保持不變。", "비밀번호를 입력해 주세요.": "請輸入密碼。", "비밀번호를 정하면 파일이 암호화돼요": "設定密碼即可加密檔案", "비밀번호를 정하지 않으면 암호화되지 않은 파일로 저장돼요. 이 파일에는 기분 기록·일기 같은 <b>개인 기록이 들어 있으니</b>, 아무나 볼 수 없는 곳에 보관해 주세요.": "若不設定密碼，檔案將以未加密的形式儲存。這個檔案包含心情記錄·日記等<b>個人記錄</b>，請保管在他人無法查看的地方。", "사람 친구와 함께 자라요. 일러스트 친구예요.": "與人類朋友一起成長。這是插圖朋友。", "사진": "照片", "사진 추억": "照片回憶", "사진·영상": "照片·影片", "사진·영상 속 친구와 함께해요.": "與照片·影片中的朋友在一起。", "사진·영상: ": "照片·影片：", "사진·영상도 함께 지우기": "照片·影片也一併刪除", "사진·영상은 남기고 지우기": "保留照片·影片，只刪除個人檔案", "새 친구 등록하기": "新增朋友", "새 친구의 이름을 입력해 주세요.": "請輸入新朋友的名字。", "성장": "成長", "성장일기에 기록했어요.": "已記錄到成長日記。", "성장일기에 남길 내용을 적어주세요.": "請寫下要留在成長日記的內容。", "성장했어요! ": "成長了！", "세션 완료! ": "完成了！一起完成了 ", "세션 완료! 오늘 보상은 3회까지라 이번엔 기록만 남겨요. 그래도 천천히 숨 쉬어간 건 그 자체로 좋아요.": "練習完成！今日獎勵最多 3 次，這次只留下記錄。不過，慢慢呼吸本身就是一件好事。", "숨 참기": "屏住呼吸", "아직 기록이 없어요.<br />오늘의 첫 체크인을 남겨보세요.": "還沒有記錄。<br />留下今天的第一次打卡吧。", "아직 등록한 사진·영상이 없어요.<br />아래 버튼으로 ": "還沒有新增照片·影片。<br />用下面的按鈕上傳 ", "아직 백업한 적이 없어요. <b>기기 변경 전 백업해두세요.</b> 폰을 바꾸거나 잃어버리면 이 기기의 기록과 추억은 되돌릴 수 없어요.": "你還沒有備份過。<b>更換裝置前請先備份。</b>如果更換或遺失手機，這台裝置上的記錄和回憶將無法復原。", "아직 보관한 사진·영상이 없어요.<br />'사진·영상 추가하기'로 첫 추억을 남겨보세요.": "還沒有收藏照片·影片。<br />用「新增照片·影片」留下第一份回憶吧。", "아직 성장 기록이 없어요.": "還沒有成長記錄。", "아직 쓴 일기가 없어요.<br />오늘의 질문에 답해 첫 일기를 남겨보세요.": "還沒有寫過日記。<br />回答今天的問題，留下第一篇日記吧。", "아직 없어요": "尚無", "안정 4·4·4": "安定 4·4·4", "암호화된 백업이에요": "這是加密的備份", "없음": "無", "여기까지 해도 괜찮아요. 숨 한 번 쉬어간 것만으로 충분해요.": "到這裡也可以。光是慢慢呼吸一次，就已經足夠了。", "영상": "影片", "영상 추억": "影片回憶", "영상은 위치 정보가 남아 있을 수 있어요.": "這段影片可能仍保留位置資訊。", "오늘 ": "今天 ", "오랜만이에요! 다시 만나서 반가워요.": "好久不見！很高興再次見到你。", "와 함께": "", "완료": "完成", "위치 정보 제거됨": "已移除位置資訊", "위치 정보(EXIF)가 제거된 사진이에요.": "這是已移除位置資訊（EXIF）的照片。", "위치 정보가 남아 있을 수 있어요": "位置資訊可能仍保留", "위치 정보가 남을 수 있는 영상이에요": "可能保留位置資訊的影片", "의 사진이나 영상을 올려주세요.": "的照片或影片。", "이 목표를 해제할까요?": "要取消這個目標嗎？", "이 백업 파일은 비밀번호로 암호화되어 있어요. 백업할 때 정한 비밀번호를 입력해 주세요.": "這個備份檔案已用密碼加密。請輸入備份時設定的密碼。", "이 백업으로 복원할까요?": "要從這個備份還原嗎？", "이 브라우저에서는 암호화된 백업을 열 수 없어요. 기존 기록은 그대로 두었어요.": "這個瀏覽器無法開啟加密的備份。原有記錄保持不變。", "이 브라우저에서는 암호화를 쓸 수 없어요. 비밀번호를 비우면 암호화 없이 내보낼 수 있어요.": "這個瀏覽器無法使用加密功能。清空密碼即可在不加密的情況下匯出。", "이 사진은 위치 정보가 남아 있을 수 있어요.": "這張照片可能仍保留位置資訊。", "이 추억을 지울까요?": "要刪除這份回憶嗎？", "이름을 입력해 주세요.": "請輸入名字。", "이완 4·7·8": "放鬆 4·7·8", "일기 내용을 적어주세요.": "請寫下日記內容。", "일기 저장! XP +10 · 코인 +5 (오늘 보상 1/3편)": "日記已儲存！XP +10 · 金幣 +5（今日獎勵 1/3 篇）", "일기가 저장됐어요. 오늘 보상은 3편까지라 이번엔 저장만 돼요.": "日記已儲存。今日獎勵最多 3 篇，這次只儲存。", "입혀주기": "穿上", "저장에 실패했어요. 기기 저장 공간이 부족하거나 브라우저가 저장을 막고 있을 수 있어요. 지금 기록은 화면을 여는 동안만 유지돼요.": "儲存失敗。裝置的儲存空間可能不足，或瀏覽器封鎖了儲存。目前的記錄只會保留到畫面關閉為止。", "전체 친구 보기": "查看全部朋友", "준비": "準備", "지금 보시는 화면은 웹 미리보기라 결제가 연결되어 있지 않아요. 정식 앱에서는 앱스토어·플레이스토어 구독으로 프리미엄(월 ₩4,900 / 연 ₩39,000)을 이용할 수 있게 준비 중입니다. 무료 기능은 지금처럼 계속 무료로 쓸 수 있어요.": "你目前看到的是網頁預覽畫面，尚未連接付款功能。正式 App 上線後，進階版（每月 ₩4,900 / 每年 ₩39,000）將可透過 App Store·Play 商店訂閱使用。免費功能將如同現在一樣，持續免費使用。", "지금 친구만 보기": "只看目前的朋友", "지우기": "刪除", "차분 4·6": "平穩 4·6", "착용 중 · 착용 해제": "使用中 · 取下", "착용 중: ": "目前裝扮：", "착용 해제": "取下", "첫 만남": "初次見面", "최종 단계에 도달했어요!": "已達到最終階段！", "추억 보관함의 사진·영상도 함께 백업하기": "同時備份回憶收藏盒的照片·影片", "취소": "取消", "친구 사진·영상을 지울까요?": "要刪除朋友的照片·影片嗎？", "친구 사진·영상을 지웠어요. 보관함의 원본은 그대로 남아 있어요.": "已刪除朋友的照片·影片。收藏盒中的原始檔仍保留著。", "친구 사진이 커서 미리보기를 저장하지 못했어요. 보관함 원본에서 불러와 보여드릴게요.": "朋友的照片太大，無法儲存預覽。將從收藏盒的原始檔載入顯示。", "친구 선택 — 여러 친구를 등록하고 전환할 수 있어요": "選擇朋友 — 可以新增多位朋友並隨時切換", "친구 성장 단계": "朋友成長階段", "친구 자리에서만 지워요. 추억 보관함의 원본은 그대로 남아 있어요.": "只會從朋友的位置刪除。回憶收藏盒中的原始檔會原樣保留。", "친구: ": "朋友：", "친구로 두기": "設為朋友", "친구로 둔 추억": "已設為朋友的回憶", "친구로 뒀어요. 미리보기 저장에 실패해 보관함 원본으로 보여드려요.": "已設為朋友。預覽儲存失敗，改以收藏盒的原始檔顯示。", "친구로 뒀어요. 위쪽에서 만나보세요.": "已設為朋友。到上方見見他吧。", "코인이 부족해요. 셀프케어를 하면 코인이 모여요.": "金幣不足。進行自我照顧就能累積金幣。", "파일을 내려받았어요. 메신저·메일로 가족에게 직접 보내보세요. ": "檔案已下載。用通訊軟體·電子郵件直接傳給家人吧。", "파일을 읽지 못했어요. 다시 선택해 주세요.": "無法讀取檔案。請重新選擇。", "프리미엄 구매 상태는 백업 파일에 포함되지 않아요. 프리미엄은 네이티브 출시 후 스토어 구매 복원으로 연결됩니다.": "進階版的購買狀態不包含在備份檔案中。原生 App 上線後，進階版將透過商店的購買還原功能連接。", "프리미엄은 앱 출시 후 열려요": "進階版將在 App 上線後開放", "함께한 마음: ": "同在的心情：", "함께한 하루": "一起度過的一天", "해제하고 보상 회수하기": "取消並收回獎勵", "현재 데이터 먼저 백업하기": "先備份目前的資料", "호흡 ": "第 ", "호흡 세션을 마쳤어요. 오늘 보상은 3회까지예요.": "呼吸練習結束了。今日獎勵最多 3 次。", "확인했어요": "我知道了", "회 호흡을 끝까지 함께했어요.": " 次呼吸。"}, "hk": {" 사진": " 相片", " 프로필과 보관함 사진·영상을 함께 지웠어요.": " 的個人檔案與收藏盒相片·影片已一併刪除。", " 프로필을 지웠어요. 사진·영상은 보관함 '전체 보기'에 그대로 남아 있어요.": " 的個人檔案已刪除。相片·影片仍保留在收藏盒的「全部檢視」中。", "반려동물 사진": "寵物相片", "백업을 복원했어요. 친구·코인·기록·사진이 백업 시점으로 돌아왔어요.": "備份已還原。朋友·金幣·記錄·相片已回到備份時的狀態。", "사진": "相片", "사진 추억": "相片回憶", "사진·영상": "相片·影片", "사진·영상 속 친구와 함께해요.": "與相片·影片中的朋友在一起。", "사진·영상: ": "相片·影片：", "사진·영상도 함께 지우기": "相片·影片也一併刪除", "사진·영상은 남기고 지우기": "保留相片·影片，只刪除個人檔案", "숨 참기": "閉氣", "아직 등록한 사진·영상이 없어요.<br />아래 버튼으로 ": "還未新增相片·影片。<br />用下面的按鈕上傳 ", "아직 보관한 사진·영상이 없어요.<br />'사진·영상 추가하기'로 첫 추억을 남겨보세요.": "還未收藏相片·影片。<br />用「新增相片·影片」留下第一份回憶吧。", "위치 정보(EXIF)가 제거된 사진이에요.": "這是已移除位置資訊（EXIF）的相片。", "의 사진이나 영상을 올려주세요.": "的相片或影片。", "이 사진은 위치 정보가 남아 있을 수 있어요.": "這張相片可能仍保留位置資訊。", "추억 보관함의 사진·영상도 함께 백업하기": "同時備份回憶收藏盒的相片·影片", "친구 사진·영상을 지울까요?": "要刪除朋友的相片·影片嗎？", "친구 사진·영상을 지웠어요. 보관함의 원본은 그대로 남아 있어요.": "已刪除朋友的相片·影片。收藏盒中的原始檔仍保留著。", "친구 사진이 커서 미리보기를 저장하지 못했어요. 보관함 원본에서 불러와 보여드릴게요.": "朋友的相片太大，無法儲存預覽。將從收藏盒的原始檔載入顯示。"}};
         function L3(ko, en, ja, tw, hk){
           if (currentLang === "zh-TW"){
@@ -2046,7 +2058,9 @@
           setText("#photoPickerHint", L3("등록하기를 누르면 사진·영상 선택창이 열려요.", "Tap Register and the photo · video picker will open.", "「登録する」を押すと写真・動画の選択画面が開きます。", "按下「新增」後會開啟照片·影片選擇畫面。", "撳「新增」之後會開啟相片·影片選擇畫面。"));
           setText("#petCancelBtn", L3("취소", "Cancel", "キャンセル"));
           setText("#mediaCloseBtn", L3("닫기", "Close", "閉じる"));
-          document.querySelectorAll("#langSwitch button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === currentLang ? "true" : "false"); });
+          var LANG_LABELS = {"ko":"한국어","en":"English","ja":"日本語","zh-TW":"繁體中文（台灣）","zh-HK":"繁體中文（香港）"};
+          var langBtnLabel = document.querySelector("#langBtnLabel"); if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[currentLang] || "한국어";
+          document.querySelectorAll("#langMenu button").forEach(function(b){ b.setAttribute("aria-checked", b.getAttribute("data-lang") === currentLang ? "true" : "false"); });
           if (typeof renderBackupTexts === "function") renderBackupTexts();
           if (typeof renderAiTexts === "function") renderAiTexts();
         }
@@ -2063,9 +2077,18 @@
           if (typeof renderShare === "function") renderShare();
           if (typeof say === "function" && !silent) say("start");
         }
-        document.querySelectorAll("#langSwitch button").forEach(function(b){
-          b.addEventListener("click", function(){ setLanguage(b.getAttribute("data-lang"), false); });
-        });
+        var langBtn = document.querySelector("#langBtn");
+        var langMenu = document.querySelector("#langMenu");
+        function closeLangMenu(){ if (langMenu && !langMenu.hidden){ langMenu.hidden = true; if (langBtn) langBtn.setAttribute("aria-expanded", "false"); } }
+        function openLangMenu(){ if (langMenu){ langMenu.hidden = false; if (langBtn) langBtn.setAttribute("aria-expanded", "true"); } }
+        if (langBtn && langMenu){
+          langBtn.addEventListener("click", function(e){ e.stopPropagation(); if (langMenu.hidden) openLangMenu(); else closeLangMenu(); });
+          langMenu.querySelectorAll("button").forEach(function(b){
+            b.addEventListener("click", function(){ setLanguage(b.getAttribute("data-lang"), false); closeLangMenu(); });
+          });
+          document.addEventListener("click", function(e){ if (!langMenu.hidden && !langMenu.contains(e.target) && e.target !== langBtn && !langBtn.contains(e.target)) closeLangMenu(); });
+          document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ closeLangMenu(); if (langBtn) langBtn.focus(); } });
+        }
         /* ================= /i18n ================= */
 
         /* ---------- state (in-memory only) ---------- */
