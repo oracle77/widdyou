@@ -31,10 +31,10 @@ jobs:
     runs-on: macos-15
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -75,6 +75,7 @@ jobs:
             -sdk iphonesimulator \
             -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData \
             build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
@@ -98,9 +99,9 @@ jobs:
             CODE_SIGN_IDENTITY=""
 
       - name: Upload simulator .app (unsigned, for inspection only)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: Widdyou-simulator-app-unsigned
-          path: ~/Library/Developer/Xcode/DerivedData/App-*/Build/Products/Debug-iphonesimulator/App.app
+          path: app/build/DerivedData/Build/Products/Debug-iphonesimulator/App.app
           if-no-files-found: warn
           retention-days: 7
