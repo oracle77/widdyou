@@ -6,9 +6,8 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>Widdyou — 셀프케어 친구</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="fonts/jua.css" />
+    <!-- Jua is bundled locally (fonts/*.woff2) — no external font request (S-13) -->
     <style>
       :root{
         --bg:#eef5ec;
@@ -98,7 +97,7 @@
       .sync-note{font-size:.84rem;line-height:1.6;color:var(--ink);margin:14px 0 0;background:var(--coral-soft);border:1.5px dashed var(--coral);border-radius:12px;padding:12px 14px;}
       /* ---------- layout ---------- */
       .layout{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start;}
-      @media (max-width:860px){ .layout{grid-template-columns:1fr;} }
+      @media (max-width:860px){ .layout{grid-template-columns:minmax(0,1fr);} }
 
       /* ---------- pet stage ---------- */
       .stage{
@@ -260,7 +259,7 @@
       .roadmap{margin-top:16px;}
       .roadmap-title{font-size:.78rem;font-weight:700;color:var(--ink-soft);margin:0 0 8px;}
       .roadmap-track{display:flex;align-items:flex-start;gap:0;}
-      .rm-step{flex:1;text-align:center;position:relative;padding-top:2px;}
+      .rm-step{flex:1;min-width:0;text-align:center;position:relative;padding-top:2px;}
       .rm-step::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0;}
       .rm-step:first-child::before{display:none;}
       .rm-step.done::before{background:var(--green);}
@@ -268,6 +267,8 @@
       .rm-step.done .rm-dot{background:var(--green);border-color:var(--green);color:#fff;}
       .rm-step.now .rm-dot{border-color:var(--coral-text);color:var(--coral-text);box-shadow:0 0 0 3px var(--coral-soft);}
       .rm-name{display:block;font-size:.66rem;line-height:1.3;color:var(--ink-soft);font-weight:700;word-break:keep-all;}
+      .rm-name .rm-stage{display:block;}
+      .rm-name .rm-short{display:block;word-break:normal;}
       .rm-step.now .rm-name{color:var(--ink);}
       .rm-xp{display:block;font-size:.62rem;color:var(--ink-soft);}
 
@@ -292,9 +293,9 @@
       .mood-btn{
         border:2px solid var(--line);background:var(--card-2);border-radius:16px;padding:10px 2px 8px;
         display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.78rem;font-weight:700;color:var(--ink-soft);
-        line-height:1.25;text-align:center;
+        line-height:1.25;text-align:center;min-width:0;
       }
-      .mood-btn span{word-break:keep-all;}
+      .mood-btn span{word-break:normal;min-width:0;}
       .mood-btn svg{width:38px;height:38px;flex:none;}
       .mood-btn[aria-pressed="true"]{border-color:var(--coral);background:var(--coral-soft);color:var(--ink);}
       .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
@@ -319,7 +320,7 @@
       /* goals */
       .goal-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;}
       .goal-item{
-        display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+        display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-width:0;
         border:1.5px solid var(--line);background:var(--card-2);border-radius:14px;padding:12px 14px;font:inherit;
       }
       .goal-item .box{
@@ -331,7 +332,7 @@
       .goal-item.done .box{background:var(--green);border-color:var(--green);}
       .goal-item.done .box svg{opacity:1;}
       .goal-item.done .goal-text{text-decoration:line-through;color:var(--ink-soft);}
-      .goal-text{flex:1;font-size:.96rem;font-weight:500;}
+      .goal-text{flex:1;min-width:0;font-size:.96rem;font-weight:500;word-break:normal;}
       .goal-xp{font-size:.78rem;font-weight:700;color:var(--green);flex:none;}
       .goal-item.done .goal-xp{color:var(--ink-soft);}
       .add-row{display:flex;gap:8px;margin-top:14px;}
@@ -389,8 +390,8 @@
       .plan.pro{border-color:var(--sun);background:var(--sun-soft);}
       .plan h3{margin:0 0 4px;font-family:"Jua",sans-serif;font-weight:400;font-size:1.15rem;}
       .plan .price-big{font-size:1.5rem;font-weight:900;margin:6px 0 10px;}
-      .plan .price-big small{font-size:.85rem;font-weight:500;color:var(--ink-soft);}
-      .plan ul{margin:0 0 16px;padding-left:18px;line-height:1.9;font-size:.9rem;}
+      .plan .price-big small{font-size:.85rem;font-weight:500;color:var(--ink-soft);word-break:keep-all;}
+      .plan ul{margin:0 0 16px;padding-left:18px;line-height:1.9;font-size:.9rem;word-break:keep-all;}
       .ad-slot{
         border:2px dashed var(--line);border-radius:16px;background:var(--card-2);
         min-height:96px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--ink-soft);
@@ -606,6 +607,9 @@
         position:fixed;inset:0;background:rgba(20,30,18,.55);display:none;place-items:center;z-index:70;padding:16px;
         overflow-y:auto;
       }
+      /* confirm dialogs (backup-size warning, EXIF warning, wipe…) must sit
+         above any other open modal, e.g. the restore summary (S-6/S-7). */
+      #confirmModal{z-index:75;}
       .modal-back.open{display:grid;}
       .modal{background:var(--card);color:var(--ink);border-radius:20px;max-width:420px;width:100%;padding:24px;box-shadow:var(--shadow);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
       .photo-hint{font-size:.85rem;line-height:1.6;color:var(--green-deep);background:var(--green-soft);border:1.5px dashed var(--green);border-radius:12px;padding:10px 12px;margin:10px 0 0;}
@@ -1104,7 +1108,7 @@
           </div>
 
           <div class="ad-slot" role="complementary" aria-label="광고 영역">
-            <div><b>AD · 광고</b><span>광고 영역 (AdMob 배너 자리) — 앱 출시 시 실제 광고가 표시됩니다</span></div>
+            <div><b id="adBadge">AD · 광고</b><span>광고 영역 (AdMob 배너 자리) — 앱 출시 시 실제 광고가 표시됩니다</span></div>
           </div>
 
           <div class="disclaimer" id="disclaimerBox">
@@ -1145,8 +1149,12 @@
               <button class="btn coral" id="backupExportBtn" type="button">백업 파일 내보내기 (.json)</button>
               <button class="btn ghost" id="backupImportBtn" type="button">백업 파일 가져오기</button>
             </div>
+            <div class="backup-row" style="margin-top:10px;">
+              <button class="btn ghost" id="wipeAllBtn" type="button">모든 데이터 지우기</button>
+            </div>
             <input id="backupImportInput" class="file-picker-input" type="file" accept=".json,application/json" aria-label="백업 파일 선택" />
             <p class="backup-note" id="backupPremiumNote">프리미엄 구매 상태는 백업 파일에 포함되지 않아요. 프리미엄은 네이티브 출시 후 스토어 구매 복원으로 연결됩니다.</p>
+            <p class="backup-note" id="backupChatNote">대화 기록은 백업 파일에 들어가지 않아요. 기기를 바꾸면 대화는 이어지지 않아요.</p>
           </div>
 
           <div class="card" id="aiCard">
@@ -1245,7 +1253,7 @@
         <p id="petModalDesc">한 친구 더 등록하면, 각 친구의 사진·영상·기분 기록·일기·성장일기가 따로 쌓여요. 위쪽 친구 목록에서 언제든 전환할 수 있어요.</p>
         <label class="field-label" for="newPetName" id="newPetNameLabel" style="margin-top:0;">친구 이름</label>
         <input id="newPetName" type="text" maxlength="10" placeholder="예: 몽이" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:.95rem;background:var(--card);color:var(--ink);" />
-        <span class="field-label">어떤 친구인가요?</span>
+        <span class="field-label" id="newPetSpeciesLabel">어떤 친구인가요?</span>
         <div class="species-grid" id="newPetSpeciesGrid" role="group" aria-label="새 친구 종류 선택"></div>
         <p class="photo-hint" id="photoPickerHint" style="display:none;">사진·영상 선택창이 열려요. 사진을 고른 뒤 등록하기를 눌러주세요.</p>
         <span class="field-label" id="newProfileLabel">친구 프로필 (선택) — AI 대화와 음성에만 쓰여요</span>
@@ -1315,7 +1323,7 @@
         var hasSavedLang = false;
         try { var savedLang = window.localStorage.getItem(LANG_KEY); if (savedLang === "en" || savedLang === "ja" || savedLang === "ko" || savedLang === "zh-TW" || savedLang === "zh-HK") { currentLang = savedLang; hasSavedLang = true; } } catch (e) {}
         if (!hasSavedLang) currentLang = detectLang();
-        var ZH_DICT = {"tw": {" (사진·영상 모드에서는 꾸미기가 겹쳐 보이지 않아요)": "（照片·影片模式下，裝扮不會重疊顯示）", " / ": " / ", " / 최대 ": " / 上限 ", " · 이 기기에만 저장돼요": " · 只儲存在這台裝置", " · 이 친구로 전환": " · 切換到這位朋友", " · 지금 보고 있는 친구": " · 目前正在查看的朋友", " — 상점에서 꾸며보세요.": " — 到商店裝扮一下吧。", " 구매 완료!": " 購買完成！", " 내보내기 — 가족에게 파일로 직접 보내기": " 匯出 — 直接以檔案傳給家人", " 사람 친구 일러스트": " 人類朋友插圖", " 사진": " 照片", " 영상 — 재생과 정지는 영상의 버튼으로 할 수 있어요": " 影片 — 可用影片的按鈕播放或暫停", " 외 ": " 等另有 ", " 지우기": " 刪除", " 친구 일러스트": " 朋友插圖", " 친구로 두기": " 設為朋友", " 친구와 함께해요.": " 陪在你身邊。", " 코인": " 金幣", " 크게 보기": " 放大查看", " 패턴이 선택됐어요. 시작 버튼을 눌러보세요.": " 模式已選擇。按下開始按鈕吧。", " 프로필과 보관함 사진·영상을 함께 지웠어요.": " 的個人檔案與收藏盒照片·影片已一併刪除。", " 프로필을 지울까요?": " 要刪除這個個人檔案嗎？", " 프로필을 지웠어요. 사진·영상은 보관함 '전체 보기'에 그대로 남아 있어요.": " 的個人檔案已刪除。照片·影片仍保留在收藏盒的「全部檢視」中。", " 회 진행 중…": " 次進行中…", "+ 친구 추가": "+ 新增朋友", ": 사진·영상 파일만 추가할 수 있어요": "：只能新增照片·影片檔案", ": 저장에 실패했어요. 기기 저장 공간을 확인하고 다시 시도해 주세요": "：儲存失敗。請確認裝置的儲存空間後再試一次", ": 파일이 너무 커요 (": "：檔案太大了（", "Widdyou 마음 일기 — ": "Widdyou 心情日記 — 與 ", "Widdyou 백업 파일이 아니거나, 읽을 수 없는 파일이에요. 기존 기록은 그대로 두었어요.": "這不是 Widdyou 的備份檔案，或檔案無法讀取。原有記錄保持不變。", "Widdyou-일기.txt": "Widdyou-日記.txt", "가족에게 보냈어요. ": "已傳送給家人。", "개": " 個", "건도 실패했어요.": " 件也失敗了。", "그대로 두기": "保持不變", "기록": "記錄", "기록 (기분·일기·성장일기): ": "記錄（心情·日記·成長日記）：", "기록은 이 기기에만 저장돼요. 백업 파일을 만들어 직접 보관해 두면, 기기를 바꾸거나 브라우저 데이터가 지워져도 그 파일로 다시 복원할 수 있어요. 백업 파일도 서버로 전송되지 않고, 여러분이 고른 곳에만 저장돼요.": "記錄只儲存在這台裝置上。建立備份檔案並自行保管好，日後即使更換裝置或瀏覽器資料被清除，也能用該檔案還原。備份檔案同樣不會傳送到伺服器，只會儲存在你選擇的地方。", "기록했어요. 오늘 보상은 3회까지라 이번엔 기록만 저장돼요.": "已記錄。今日獎勵最多 3 次，這次只儲存記錄。", "기분: ": "心情：", "날짜 정보 없음": "沒有日期資訊", "내보내기": "匯出", "내보낸 날짜: ": "匯出日期：", "내쉬기": "吐氣", "다시 불러오기": "重新載入", "닫기": "關閉", "더 새로운 버전의 Widdyou에서 만든 백업 파일이에요. 앱을 최신 상태로 맞춘 뒤 다시 시도해 주세요. 기존 기록은 그대로 두었어요.": "這是由較新版本的 Widdyou 建立的備份檔案。請先將 App 更新到最新狀態再試一次。原有記錄保持不變。", "덮어쓰고 복원하기": "覆蓋並還原", "들이쉬기": "吸氣", "등록하기": "新增", "마지막 백업 후 30일이 지났어요. <b>기기 변경 전 백업해두세요.</b> 그사이 새 기록과 추억이 쌓였을 거예요.": "距離上次備份已超過 30 天。<b>更換裝置前請先備份。</b>這段期間應該累積了新的記錄和回憶。", "마지막 백업: ": "上次備份：", "말없이 기록만 남겼어요. 그것도 충분해요.": "沒有留下文字，只留下了記錄。這樣也很好。", "먼저 오늘의 기분을 골라주세요.": "請先選擇今天的心情。", "먼저 일기를 한 편 써주세요.": "請先寫一篇日記。", "명": " 位", "목표 내용을 입력해 주세요.": "請輸入目標內容。", "목표 완료! 오늘 보상 3개는 다 받아서 이번엔 완료 표시만 돼요.": "目標完成！今日的 3 個獎勵已領完，這次只標記完成。", "목표가 추가됐어요.": "已新增目標。", "목표를 해제해 보상(XP -8 · 코인 -4)이 회수됐어요.": "已取消目標，獎勵（XP -8 · 金幣 -4）已被收回。", "반려동물 사진": "寵物照片", "백업 · 복원": "備份 · 還原", "백업 비밀번호": "備份密碼", "백업 비밀번호 (선택)": "備份密碼（選填）", "백업 파일 가져오기": "匯入備份檔案", "백업 파일 내보내기 (.json)": "匯出備份檔案（.json）", "백업 파일 선택": "選擇備份檔案", "백업 파일을 내보냈어요. 기기 변경 전에 안전한 곳에 보관해 주세요.": "備份檔案已匯出。更換裝置前，請把它保管在安全的地方。", "백업 파일을 만들지 못했어요. 저장 공간을 확인하고 다시 시도해 주세요.": "無法建立備份檔案。請確認儲存空間後再試一次。", "백업 파일이 손상됐거나 내용이 바뀌었어요 (무결성 검사 실패). 기존 기록은 그대로 두었어요.": "備份檔案已損壞或內容被更改（完整性檢查失敗）。原有記錄保持不變。", "백업을 복원했어요. 친구·코인·기록·사진이 백업 시점으로 돌아왔어요.": "備份已還原。朋友·金幣·記錄·照片已回到備份時的狀態。", "보관함에서 지웠어요.": "已從收藏盒刪除。", "보관함에서 지웠어요. 친구로 둔 항목이라 기본 모습으로 돌아갔어요.": "已從收藏盒刪除。由於這是設為朋友的項目，已恢復為預設樣子。", "보관함을 불러오지 못했어요. 브라우저 저장소가 막혀 있거나 일시적인 오류일 수 있어요.<br />": "無法載入收藏盒。瀏覽器儲存空間可能被封鎖，或發生暫時性錯誤。<br />", "보기": "查看", "복원에 실패했어요. 기기 저장 공간을 확인하고 다시 시도해 주세요.": "還原失敗。請確認裝置的儲存空間後再試一次。", "복원하면 지금 이 기기의 기록이 백업 내용으로 덮어써져요. 걱정되면 먼저 현재 데이터를 백업해 두세요.": "還原後，這台裝置目前的記錄會被備份內容覆蓋。如有疑慮，請先備份目前的資料。", "복호화하고 계속": "解密並繼續", "비밀번호가 틀리거나 파일이 손상됐어요. 기존 기록은 그대로 두었어요.": "密碼錯誤，或檔案已損壞。原有記錄保持不變。", "비밀번호를 입력해 주세요.": "請輸入密碼。", "비밀번호를 정하면 파일이 암호화돼요": "設定密碼即可加密檔案", "비밀번호를 정하지 않으면 암호화되지 않은 파일로 저장돼요. 이 파일에는 기분 기록·일기 같은 <b>개인 기록이 들어 있으니</b>, 아무나 볼 수 없는 곳에 보관해 주세요.": "若不設定密碼，檔案將以未加密的形式儲存。這個檔案包含心情記錄·日記等<b>個人記錄</b>，請保管在他人無法查看的地方。", "사람 친구와 함께 자라요. 일러스트 친구예요.": "與人類朋友一起成長。這是插圖朋友。", "사진": "照片", "사진 추억": "照片回憶", "사진·영상": "照片·影片", "사진·영상 속 친구와 함께해요.": "與照片·影片中的朋友在一起。", "사진·영상: ": "照片·影片：", "사진·영상도 함께 지우기": "照片·影片也一併刪除", "사진·영상은 남기고 지우기": "保留照片·影片，只刪除個人檔案", "새 친구 등록하기": "新增朋友", "새 친구의 이름을 입력해 주세요.": "請輸入新朋友的名字。", "성장": "成長", "성장일기에 기록했어요.": "已記錄到成長日記。", "성장일기에 남길 내용을 적어주세요.": "請寫下要留在成長日記的內容。", "성장했어요! ": "成長了！", "세션 완료! ": "完成了！一起完成了 ", "세션 완료! 오늘 보상은 3회까지라 이번엔 기록만 남겨요. 그래도 천천히 숨 쉬어간 건 그 자체로 좋아요.": "練習完成！今日獎勵最多 3 次，這次只留下記錄。不過，慢慢呼吸本身就是一件好事。", "숨 참기": "屏住呼吸", "아직 기록이 없어요.<br />오늘의 첫 체크인을 남겨보세요.": "還沒有記錄。<br />留下今天的第一次打卡吧。", "아직 등록한 사진·영상이 없어요.<br />아래 버튼으로 ": "還沒有新增照片·影片。<br />用下面的按鈕上傳 ", "아직 백업한 적이 없어요. <b>기기 변경 전 백업해두세요.</b> 폰을 바꾸거나 잃어버리면 이 기기의 기록과 추억은 되돌릴 수 없어요.": "你還沒有備份過。<b>更換裝置前請先備份。</b>如果更換或遺失手機，這台裝置上的記錄和回憶將無法復原。", "아직 보관한 사진·영상이 없어요.<br />'사진·영상 추가하기'로 첫 추억을 남겨보세요.": "還沒有收藏照片·影片。<br />用「新增照片·影片」留下第一份回憶吧。", "아직 성장 기록이 없어요.": "還沒有成長記錄。", "아직 쓴 일기가 없어요.<br />오늘의 질문에 답해 첫 일기를 남겨보세요.": "還沒有寫過日記。<br />回答今天的問題，留下第一篇日記吧。", "아직 없어요": "尚無", "안정 4·4·4": "安定 4·4·4", "암호화된 백업이에요": "這是加密的備份", "없음": "無", "여기까지 해도 괜찮아요. 숨 한 번 쉬어간 것만으로 충분해요.": "到這裡也可以。光是慢慢呼吸一次，就已經足夠了。", "영상": "影片", "영상 추억": "影片回憶", "영상은 위치 정보가 남아 있을 수 있어요.": "這段影片可能仍保留位置資訊。", "오늘 ": "今天 ", "오랜만이에요! 다시 만나서 반가워요.": "好久不見！很高興再次見到你。", "와 함께": "", "완료": "完成", "위치 정보 제거됨": "已移除位置資訊", "위치 정보(EXIF)가 제거된 사진이에요.": "這是已移除位置資訊（EXIF）的照片。", "위치 정보가 남아 있을 수 있어요": "位置資訊可能仍保留", "위치 정보가 남을 수 있는 영상이에요": "可能保留位置資訊的影片", "의 사진이나 영상을 올려주세요.": "的照片或影片。", "이 목표를 해제할까요?": "要取消這個目標嗎？", "이 백업 파일은 비밀번호로 암호화되어 있어요. 백업할 때 정한 비밀번호를 입력해 주세요.": "這個備份檔案已用密碼加密。請輸入備份時設定的密碼。", "이 백업으로 복원할까요?": "要從這個備份還原嗎？", "이 브라우저에서는 암호화된 백업을 열 수 없어요. 기존 기록은 그대로 두었어요.": "這個瀏覽器無法開啟加密的備份。原有記錄保持不變。", "이 브라우저에서는 암호화를 쓸 수 없어요. 비밀번호를 비우면 암호화 없이 내보낼 수 있어요.": "這個瀏覽器無法使用加密功能。清空密碼即可在不加密的情況下匯出。", "이 사진은 위치 정보가 남아 있을 수 있어요.": "這張照片可能仍保留位置資訊。", "이 추억을 지울까요?": "要刪除這份回憶嗎？", "이름을 입력해 주세요.": "請輸入名字。", "이완 4·7·8": "放鬆 4·7·8", "일기 내용을 적어주세요.": "請寫下日記內容。", "일기 저장! XP +10 · 코인 +5 (오늘 보상 1/3편)": "日記已儲存！XP +10 · 金幣 +5（今日獎勵 1/3 篇）", "일기가 저장됐어요. 오늘 보상은 3편까지라 이번엔 저장만 돼요.": "日記已儲存。今日獎勵最多 3 篇，這次只儲存。", "입혀주기": "穿上", "저장에 실패했어요. 기기 저장 공간이 부족하거나 브라우저가 저장을 막고 있을 수 있어요. 지금 기록은 화면을 여는 동안만 유지돼요.": "儲存失敗。裝置的儲存空間可能不足，或瀏覽器封鎖了儲存。目前的記錄只會保留到畫面關閉為止。", "전체 친구 보기": "查看全部朋友", "준비": "準備", "지금 보시는 화면은 웹 미리보기라 결제가 연결되어 있지 않아요. 정식 앱에서는 앱스토어·플레이스토어 구독으로 프리미엄(월 ₩4,900 / 연 ₩39,000)을 이용할 수 있게 준비 중입니다. 무료 기능은 지금처럼 계속 무료로 쓸 수 있어요.": "你目前看到的是網頁預覽畫面，尚未連接付款功能。正式 App 上線後，進階版（每月 ₩4,900 / 每年 ₩39,000）將可透過 App Store·Play 商店訂閱使用。免費功能將如同現在一樣，持續免費使用。", "지금 친구만 보기": "只看目前的朋友", "지우기": "刪除", "차분 4·6": "平穩 4·6", "착용 중 · 착용 해제": "使用中 · 取下", "착용 중: ": "目前裝扮：", "착용 해제": "取下", "첫 만남": "初次見面", "최종 단계에 도달했어요!": "已達到最終階段！", "추억 보관함의 사진·영상도 함께 백업하기": "同時備份回憶收藏盒的照片·影片", "취소": "取消", "친구 사진·영상을 지울까요?": "要刪除朋友的照片·影片嗎？", "친구 사진·영상을 지웠어요. 보관함의 원본은 그대로 남아 있어요.": "已刪除朋友的照片·影片。收藏盒中的原始檔仍保留著。", "친구 사진이 커서 미리보기를 저장하지 못했어요. 보관함 원본에서 불러와 보여드릴게요.": "朋友的照片太大，無法儲存預覽。將從收藏盒的原始檔載入顯示。", "친구 선택 — 여러 친구를 등록하고 전환할 수 있어요": "選擇朋友 — 可以新增多位朋友並隨時切換", "친구 성장 단계": "朋友成長階段", "친구 자리에서만 지워요. 추억 보관함의 원본은 그대로 남아 있어요.": "只會從朋友的位置刪除。回憶收藏盒中的原始檔會原樣保留。", "친구: ": "朋友：", "친구로 두기": "設為朋友", "친구로 둔 추억": "已設為朋友的回憶", "친구로 뒀어요. 미리보기 저장에 실패해 보관함 원본으로 보여드려요.": "已設為朋友。預覽儲存失敗，改以收藏盒的原始檔顯示。", "친구로 뒀어요. 위쪽에서 만나보세요.": "已設為朋友。到上方見見他吧。", "코인이 부족해요. 셀프케어를 하면 코인이 모여요.": "金幣不足。進行自我照顧就能累積金幣。", "파일을 내려받았어요. 메신저·메일로 가족에게 직접 보내보세요. ": "檔案已下載。用通訊軟體·電子郵件直接傳給家人吧。", "파일을 읽지 못했어요. 다시 선택해 주세요.": "無法讀取檔案。請重新選擇。", "프리미엄 구매 상태는 백업 파일에 포함되지 않아요. 프리미엄은 네이티브 출시 후 스토어 구매 복원으로 연결됩니다.": "進階版的購買狀態不包含在備份檔案中。原生 App 上線後，進階版將透過商店的購買還原功能連接。", "프리미엄은 앱 출시 후 열려요": "進階版將在 App 上線後開放", "함께한 마음: ": "同在的心情：", "함께한 하루": "一起度過的一天", "해제하고 보상 회수하기": "取消並收回獎勵", "현재 데이터 먼저 백업하기": "先備份目前的資料", "호흡 ": "第 ", "호흡 세션을 마쳤어요. 오늘 보상은 3회까지예요.": "呼吸練習結束了。今日獎勵最多 3 次。", "확인했어요": "我知道了", "회 호흡을 끝까지 함께했어요.": " 次呼吸。"}, "hk": {" 사진": " 相片", " 프로필과 보관함 사진·영상을 함께 지웠어요.": " 的個人檔案與收藏盒相片·影片已一併刪除。", " 프로필을 지웠어요. 사진·영상은 보관함 '전체 보기'에 그대로 남아 있어요.": " 的個人檔案已刪除。相片·影片仍保留在收藏盒的「全部檢視」中。", "반려동물 사진": "寵物相片", "백업을 복원했어요. 친구·코인·기록·사진이 백업 시점으로 돌아왔어요.": "備份已還原。朋友·金幣·記錄·相片已回到備份時的狀態。", "사진": "相片", "사진 추억": "相片回憶", "사진·영상": "相片·影片", "사진·영상 속 친구와 함께해요.": "與相片·影片中的朋友在一起。", "사진·영상: ": "相片·影片：", "사진·영상도 함께 지우기": "相片·影片也一併刪除", "사진·영상은 남기고 지우기": "保留相片·影片，只刪除個人檔案", "숨 참기": "閉氣", "아직 등록한 사진·영상이 없어요.<br />아래 버튼으로 ": "還未新增相片·影片。<br />用下面的按鈕上傳 ", "아직 보관한 사진·영상이 없어요.<br />'사진·영상 추가하기'로 첫 추억을 남겨보세요.": "還未收藏相片·影片。<br />用「新增相片·影片」留下第一份回憶吧。", "위치 정보(EXIF)가 제거된 사진이에요.": "這是已移除位置資訊（EXIF）的相片。", "의 사진이나 영상을 올려주세요.": "的相片或影片。", "이 사진은 위치 정보가 남아 있을 수 있어요.": "這張相片可能仍保留位置資訊。", "추억 보관함의 사진·영상도 함께 백업하기": "同時備份回憶收藏盒的相片·影片", "친구 사진·영상을 지울까요?": "要刪除朋友的相片·影片嗎？", "친구 사진·영상을 지웠어요. 보관함의 원본은 그대로 남아 있어요.": "已刪除朋友的相片·影片。收藏盒中的原始檔仍保留著。", "친구 사진이 커서 미리보기를 저장하지 못했어요. 보관함 원본에서 불러와 보여드릴게요.": "朋友的相片太大，無法儲存預覽。將從收藏盒的原始檔載入顯示。"}};
+        var ZH_DICT = {"tw": {" (사진·영상 모드에서는 꾸미기가 겹쳐 보이지 않아요)": "（照片·影片模式下，裝扮不會重疊顯示）", " / ": " / ", " / 최대 ": " / 上限 ", " · 이 기기에만 저장돼요": " · 只儲存在這台裝置", " · 이 친구로 전환": " · 切換到這位朋友", " · 지금 보고 있는 친구": " · 目前正在查看的朋友", " — 상점에서 꾸며보세요.": " — 到商店裝扮一下吧。", " 구매 완료!": " 購買完成！", " 내보내기 — 가족에게 파일로 직접 보내기": " 匯出 — 直接以檔案傳給家人", " 사람 친구 일러스트": " 人類朋友插圖", " 사진": " 照片", " 영상 — 재생과 정지는 영상의 버튼으로 할 수 있어요": " 影片 — 可用影片的按鈕播放或暫停", " 외 ": " 等另有 ", " 지우기": " 刪除", " 친구 일러스트": " 朋友插圖", " 친구로 두기": " 設為朋友", " 친구와 함께해요.": " 陪在你身邊。", " 코인": " 金幣", " 크게 보기": " 放大查看", " 패턴이 선택됐어요. 시작 버튼을 눌러보세요.": " 模式已選擇。按下開始按鈕吧。", " 프로필과 보관함 사진·영상을 함께 지웠어요.": " 的個人檔案與收藏盒照片·影片已一併刪除。", " 프로필을 지울까요?": " 要刪除這個個人檔案嗎？", " 프로필을 지웠어요. 사진·영상은 보관함 '전체 보기'에 그대로 남아 있어요.": " 的個人檔案已刪除。照片·影片仍保留在收藏盒的「全部檢視」中。", " 회 진행 중…": " 次進行中…", "+ 친구 추가": "+ 新增朋友", ": 사진·영상 파일만 추가할 수 있어요": "：只能新增照片·影片檔案", ": 저장에 실패했어요. 기기 저장 공간을 확인하고 다시 시도해 주세요": "：儲存失敗。請確認裝置的儲存空間後再試一次", ": 파일이 너무 커요 (": "：檔案太大了（", "Widdyou 마음 일기 — ": "Widdyou 心情日記 — 與 ", "Widdyou 백업 파일이 아니거나, 읽을 수 없는 파일이에요. 기존 기록은 그대로 두었어요.": "這不是 Widdyou 的備份檔案，或檔案無法讀取。原有記錄保持不變。", "Widdyou-일기.txt": "Widdyou-日記.txt", "가족에게 보냈어요. ": "已傳送給家人。", "개": " 個", "건도 실패했어요.": " 件也失敗了。", "그대로 두기": "保持不變", "기록": "記錄", "기록 (기분·일기·성장일기): ": "記錄（心情·日記·成長日記）：", "기록은 이 기기에만 저장돼요. 백업 파일을 만들어 직접 보관해 두면, 기기를 바꾸거나 브라우저 데이터가 지워져도 그 파일로 다시 복원할 수 있어요. 백업 파일도 서버로 전송되지 않고, 여러분이 고른 곳에만 저장돼요.": "記錄只儲存在這台裝置上。建立備份檔案並自行保管好，日後即使更換裝置或瀏覽器資料被清除，也能用該檔案還原。備份檔案同樣不會傳送到伺服器，只會儲存在你選擇的地方。", "기록했어요. 오늘 보상은 3회까지라 이번엔 기록만 저장돼요.": "已記錄。今日獎勵最多 3 次，這次只儲存記錄。", "기분: ": "心情：", "날짜 정보 없음": "沒有日期資訊", "내보내기": "匯出", "내보낸 날짜: ": "匯出日期：", "내쉬기": "吐氣", "다시 불러오기": "重新載入", "닫기": "關閉", "더 새로운 버전의 Widdyou에서 만든 백업 파일이에요. 앱을 최신 상태로 맞춘 뒤 다시 시도해 주세요. 기존 기록은 그대로 두었어요.": "這是由較新版本的 Widdyou 建立的備份檔案。請先將 App 更新到最新狀態再試一次。原有記錄保持不變。", "덮어쓰고 복원하기": "覆蓋並還原", "들이쉬기": "吸氣", "등록하기": "新增", "마지막 백업 후 30일이 지났어요. <b>기기 변경 전 백업해두세요.</b> 그사이 새 기록과 추억이 쌓였을 거예요.": "距離上次備份已超過 30 天。<b>更換裝置前請先備份。</b>這段期間應該累積了新的記錄和回憶。", "마지막 백업: ": "上次備份：", "말없이 기록만 남겼어요. 그것도 충분해요.": "沒有留下文字，只留下了記錄。這樣也很好。", "먼저 오늘의 기분을 골라주세요.": "請先選擇今天的心情。", "먼저 일기를 한 편 써주세요.": "請先寫一篇日記。", "명": " 位", "목표 내용을 입력해 주세요.": "請輸入目標內容。", "목표 완료! 오늘 보상 3개는 다 받아서 이번엔 완료 표시만 돼요.": "目標完成！今日的 3 個獎勵已領完，這次只標記完成。", "목표가 추가됐어요.": "已新增目標。", "목표를 해제해 보상(XP -8 · 코인 -4)이 회수됐어요.": "已取消目標，獎勵（XP -8 · 金幣 -4）已被收回。", "반려동물 사진": "寵物照片", "백업 · 복원": "備份 · 還原", "백업 비밀번호": "備份密碼", "백업 비밀번호 (선택)": "備份密碼（選填）", "백업 파일 가져오기": "匯入備份檔案", "백업 파일 내보내기 (.json)": "匯出備份檔案（.json）", "백업 파일 선택": "選擇備份檔案", "백업 파일을 내보냈어요. 기기 변경 전에 안전한 곳에 보관해 주세요.": "備份檔案已匯出。更換裝置前，請把它保管在安全的地方。", "백업 파일을 만들지 못했어요. 저장 공간을 확인하고 다시 시도해 주세요.": "無法建立備份檔案。請確認儲存空間後再試一次。", "백업 파일이 손상됐거나 내용이 바뀌었어요 (무결성 검사 실패). 기존 기록은 그대로 두었어요.": "備份檔案已損壞或內容被更改（完整性檢查失敗）。原有記錄保持不變。", "백업을 복원했어요. 친구·코인·기록·사진이 백업 시점으로 돌아왔어요.": "備份已還原。朋友·金幣·記錄·照片已回到備份時的狀態。", "보관함에서 지웠어요.": "已從收藏盒刪除。", "보관함에서 지웠어요. 친구로 둔 항목이라 기본 모습으로 돌아갔어요.": "已從收藏盒刪除。由於這是設為朋友的項目，已恢復為預設樣子。", "보관함을 불러오지 못했어요. 브라우저 저장소가 막혀 있거나 일시적인 오류일 수 있어요.<br />": "無法載入收藏盒。瀏覽器儲存空間可能被封鎖，或發生暫時性錯誤。<br />", "보기": "查看", "복원에 실패했어요. 기기 저장 공간을 확인하고 다시 시도해 주세요.": "還原失敗。請確認裝置的儲存空間後再試一次。", "복원하면 지금 이 기기의 기록이 백업 내용으로 덮어써져요. 걱정되면 먼저 현재 데이터를 백업해 두세요.": "還原後，這台裝置目前的記錄會被備份內容覆蓋。如有疑慮，請先備份目前的資料。", "복호화하고 계속": "解密並繼續", "비밀번호가 틀리거나 파일이 손상됐어요. 기존 기록은 그대로 두었어요.": "密碼錯誤，或檔案已損壞。原有記錄保持不變。", "비밀번호를 입력해 주세요.": "請輸入密碼。", "비밀번호를 정하면 파일이 암호화돼요": "設定密碼即可加密檔案", "비밀번호를 정하지 않으면 암호화되지 않은 파일로 저장돼요. 이 파일에는 기분 기록·일기 같은 <b>개인 기록이 들어 있으니</b>, 아무나 볼 수 없는 곳에 보관해 주세요.": "若不設定密碼，檔案將以未加密的形式儲存。這個檔案包含心情記錄·日記等<b>個人記錄</b>，請保管在他人無法查看的地方。", "사람 친구와 함께 자라요. 일러스트 친구예요.": "與人類朋友一起成長。這是插圖朋友。", "사진": "照片", "사진 추억": "照片回憶", "사진·영상": "照片·影片", "사진·영상 속 친구와 함께해요.": "與照片·影片中的朋友在一起。", "사진·영상: ": "照片·影片：", "사진·영상도 함께 지우기": "照片·影片也一併刪除", "사진·영상은 남기고 지우기": "保留照片·影片，只刪除個人檔案", "새 친구 등록하기": "新增朋友", "새 친구의 이름을 입력해 주세요.": "請輸入新朋友的名字。", "성장": "成長", "성장일기에 기록했어요.": "已記錄到成長日記。", "성장일기에 남길 내용을 적어주세요.": "請寫下要留在成長日記的內容。", "성장했어요! ": "成長了！", "세션 완료! ": "完成了！一起完成了 ", "세션 완료! 오늘 보상은 3회까지라 이번엔 기록만 남겨요. 그래도 천천히 숨 쉬어간 건 그 자체로 좋아요.": "練習完成！今日獎勵最多 3 次，這次只留下記錄。不過，慢慢呼吸本身就是一件好事。", "숨 참기": "屏住呼吸", "아직 기록이 없어요.<br />오늘의 첫 체크인을 남겨보세요.": "還沒有記錄。<br />留下今天的第一次打卡吧。", "아직 등록한 사진·영상이 없어요.<br />아래 버튼으로 ": "還沒有新增照片·影片。<br />用下面的按鈕上傳 ", "아직 백업한 적이 없어요. <b>기기 변경 전 백업해두세요.</b> 폰을 바꾸거나 잃어버리면 이 기기의 기록과 추억은 되돌릴 수 없어요.": "你還沒有備份過。<b>更換裝置前請先備份。</b>如果更換或遺失手機，這台裝置上的記錄和回憶將無法復原。", "아직 보관한 사진·영상이 없어요.<br />'사진·영상 추가하기'로 첫 추억을 남겨보세요.": "還沒有收藏照片·影片。<br />用「新增照片·影片」留下第一份回憶吧。", "아직 성장 기록이 없어요.": "還沒有成長記錄。", "아직 쓴 일기가 없어요.<br />오늘의 질문에 답해 첫 일기를 남겨보세요.": "還沒有寫過日記。<br />回答今天的問題，留下第一篇日記吧。", "아직 없어요": "尚無", "안정 4·4·4": "安定 4·4·4", "암호화된 백업이에요": "這是加密的備份", "없음": "無", "여기까지 해도 괜찮아요. 숨 한 번 쉬어간 것만으로 충분해요.": "到這裡也可以。光是慢慢呼吸一次，就已經足夠了。", "영상": "影片", "영상 추억": "影片回憶", "영상은 위치 정보가 남아 있을 수 있어요.": "這段影片可能仍保留位置資訊。", "오늘 ": "今天 ", "오랜만이에요! 다시 만나서 반가워요.": "好久不見！很高興再次見到你。", "와 함께": "", "완료": "完成", "위치 정보 제거됨": "已移除位置資訊", "위치 정보(EXIF)가 제거된 사진이에요.": "這是已移除位置資訊（EXIF）的照片。", "위치 정보가 남아 있을 수 있어요": "位置資訊可能仍保留", "위치 정보가 남을 수 있는 영상이에요": "可能保留位置資訊的影片", "의 사진이나 영상을 올려주세요.": "的照片或影片。", "이 목표를 해제할까요?": "要取消這個目標嗎？", "이 백업 파일은 비밀번호로 암호화되어 있어요. 백업할 때 정한 비밀번호를 입력해 주세요.": "這個備份檔案已用密碼加密。請輸入備份時設定的密碼。", "이 백업으로 복원할까요?": "要從這個備份還原嗎？", "이 브라우저에서는 암호화된 백업을 열 수 없어요. 기존 기록은 그대로 두었어요.": "這個瀏覽器無法開啟加密的備份。原有記錄保持不變。", "이 브라우저에서는 암호화를 쓸 수 없어요. 비밀번호를 비우면 암호화 없이 내보낼 수 있어요.": "這個瀏覽器無法使用加密功能。清空密碼即可在不加密的情況下匯出。", "이 사진은 위치 정보가 남아 있을 수 있어요.": "這張照片可能仍保留位置資訊。", "이 추억을 지울까요?": "要刪除這份回憶嗎？", "이름을 입력해 주세요.": "請輸入名字。", "이완 4·7·8": "放鬆 4·7·8", "일기 내용을 적어주세요.": "請寫下日記內容。", "일기 저장! XP +10 · 코인 +5 (오늘 보상 1/3편)": "日記已儲存！XP +10 · 金幣 +5（今日獎勵 1/3 篇）", "일기가 저장됐어요. 오늘 보상은 3편까지라 이번엔 저장만 돼요.": "日記已儲存。今日獎勵最多 3 篇，這次只儲存。", "입혀주기": "穿上", "저장에 실패했어요. 기기 저장 공간이 부족하거나 브라우저가 저장을 막고 있을 수 있어요. 지금 기록은 화면을 여는 동안만 유지돼요.": "儲存失敗。裝置的儲存空間可能不足，或瀏覽器封鎖了儲存。目前的記錄只會保留到畫面關閉為止。", "전체 친구 보기": "查看全部朋友", "준비": "準備", "지금 보시는 화면은 웹 미리보기라 결제가 연결되어 있지 않아요. 정식 앱에서는 앱스토어·플레이스토어 구독으로 프리미엄(월 ₩4,900 / 연 ₩39,000)을 이용할 수 있게 준비 중입니다. 무료 기능은 지금처럼 계속 무료로 쓸 수 있어요.": "你目前看到的是網頁預覽畫面，尚未連接付款功能。正式 App 上線後，進階版（每月 ₩4,900 / 每年 ₩39,000）將可透過 App Store·Play 商店訂閱使用。免費功能將如同現在一樣，持續免費使用。", "지금 친구만 보기": "只看目前的朋友", "지우기": "刪除", "차분 4·6": "平穩 4·6", "착용 중 · 착용 해제": "使用中 · 取下", "착용 중: ": "目前裝扮：", "착용 해제": "取下", "첫 만남": "初次見面", "최종 단계에 도달했어요!": "已達到最終階段！", "추억 보관함의 사진·영상도 함께 백업하기": "同時備份回憶收藏盒的照片·影片", "취소": "取消", "친구 사진·영상을 지울까요?": "要刪除朋友的照片·影片嗎？", "친구 사진·영상을 지웠어요. 보관함의 원본은 그대로 남아 있어요.": "已刪除朋友的照片·影片。收藏盒中的原始檔仍保留著。", "친구 사진이 커서 미리보기를 저장하지 못했어요. 보관함 원본에서 불러와 보여드릴게요.": "朋友的照片太大，無法儲存預覽。將從收藏盒的原始檔載入顯示。", "친구 선택 — 여러 친구를 등록하고 전환할 수 있어요": "選擇朋友 — 可以新增多位朋友並隨時切換", "친구 성장 단계": "朋友成長階段", "친구 자리에서만 지워요. 추억 보관함의 원본은 그대로 남아 있어요.": "只會從朋友的位置刪除。回憶收藏盒中的原始檔會原樣保留。", "친구: ": "朋友：", "친구로 두기": "設為朋友", "친구로 둔 추억": "已設為朋友的回憶", "친구로 뒀어요. 미리보기 저장에 실패해 보관함 원본으로 보여드려요.": "已設為朋友。預覽儲存失敗，改以收藏盒的原始檔顯示。", "친구로 뒀어요. 위쪽에서 만나보세요.": "已設為朋友。到上方見見他吧。", "코인이 부족해요. 셀프케어를 하면 코인이 모여요.": "金幣不足。進行自我照顧就能累積金幣。", "파일을 내려받았어요. 메신저·메일로 가족에게 직접 보내보세요. ": "檔案已下載。用通訊軟體·電子郵件直接傳給家人吧。", "파일을 읽지 못했어요. 다시 선택해 주세요.": "無法讀取檔案。請重新選擇。", "프리미엄 구매 상태는 백업 파일에 포함되지 않아요. 프리미엄은 네이티브 출시 후 스토어 구매 복원으로 연결됩니다.": "進階版的購買狀態不包含在備份檔案中。原生 App 上線後，進階版將透過商店的購買還原功能連接。", "프리미엄은 앱 출시 후 열려요": "進階版將在 App 上線後開放", "함께한 마음: ": "同在的心情：", "함께한 하루": "一起度過的一天", "해제하고 보상 회수하기": "取消並收回獎勵", "현재 데이터 먼저 백업하기": "先備份目前的資料", "호흡 ": "第 ", "호흡 세션을 마쳤어요. 오늘 보상은 3회까지예요.": "呼吸練習結束了。今日獎勵最多 3 次。", "확인했어요": "我知道了", "회 호흡을 끝까지 함께했어요.": " 次呼吸。", "공개": "公開", "비공개": "非公開", "Widdyou에서 함께 자라고 있어요.": "在 Widdyou 和我一起成長。", "마음 XP ": "心情 XP ", " · 기분 체크인 ": " · 心情打卡 ", "회 · 완료한 목표 ": "次 · 已完成的目標 ", "개 · 호흡 세션 ": "個 · 呼吸練習 ", "회": "次", "먼저 공개할 항목을 골라주세요.": "請先選擇要公開的項目。", "공유 문구를 복사했어요. SNS 작성 화면에 붙여넣어 보세요.": "已複製分享文案。請貼到 SNS 的撰寫畫面。", "이미지를 내려받았어요. SNS 글에 직접 첨부해 주세요.": "已下載圖片。請自行附加到 SNS 貼文中。", "친구 카드를 먼저 공개로 바꿔주세요.": "請先將朋友卡片設為公開。", "이미지를 만들지 못했어요.": "無法建立圖片。", "체크인 ": "打卡 ", "목표 ": "目標 ", "셀프케어 친구": "自我照顧朋友", "카드": "卡片", "먼저 공개할 성장 기록을 골라주세요.": "請先選擇要公開的成長記錄。", "의 성장 기록": "的成長記錄", "성장기록": "成長記錄", "함께 나누기": "一起分享", "내 기록을 혼자만 보지 않고, 원하는 것만 골라 내 SNS 계정에 직접 올릴 수 있어요. 이 앱에는 서버도, 앱 안 피드도 없어서 자동으로 올라가는 글은 없어요 — 공유는 언제나 내가 직접 눌러서 해요.": "別只自己看這些記錄，你可以只挑想分享的，直接發到自己的 SNS 帳號。這個 App 沒有伺服器，也沒有 App 內動態，所以不會自動發文——分享永遠是你自己按下的。", "아래에서 나누고 싶은 항목을 <b>공개</b>로 바꿔요. (기본값은 전부 <b>비공개</b>예요)": "在下方把想分享的項目改為<b>公開</b>。（預設全部是<b>非公開</b>）", "친구 카드나 성장 기록을 <b>이미지(PNG)</b>로 내려받아요.": "把朋友卡片或成長記錄下載為<b>圖片（PNG）</b>。", "레딧·X·스레드 버튼을 누르면 새 탭에서 작성 화면이 열려요. 이미지를 첨부하고, <b>내 계정으로 직접 게시</b>해요.": "按下 Reddit·X·Threads 按鈕，會在新分頁開啟撰寫畫面。附上圖片，用<b>自己的帳號直接發布</b>。", "<b>사용할 권리가 있는 사진만 공유해주세요.</b> 다른 사람의 사진은 그 사람의 허락이 있을 때만 올려주세요. 영상은 위치 정보가 파일에 남아 있을 수 있으니, 나누기 전에 한 번 더 확인해 주세요.": "<b>請只分享你有權使用的照片。</b>他人的照片，請取得對方同意後再發布。影片可能仍保留位置資訊，分享前請再確認一次。", "비공개로 둔 항목은 공유 문구·이미지에 들어가지 않아요. 공개로 바꾸는 건 이 기기 안에만 저장되고, 실제 게시는 각 SNS에서 내가 직접 할 때만 일어나요.": "設為非公開的項目不會出現在分享文案或圖片中。改為公開只會儲存在這台裝置上，實際發布只在你親自到各 SNS 發布時才會發生。", "친구 카드 공유": "分享朋友卡片", "지금 친구의 이름·성장 단계·기록 숫자를 담은 카드예요. 공개로 바꾸면 이미지로 내려받고 SNS에 나눌 수 있어요.": "這張卡片有現在這位朋友的名字、成長階段和記錄數字。設為公開後，可以下載為圖片並分享到 SNS。", "공유 문구 (공개 항목만 들어가요)": "分享文案（只包含公開項目）", "버튼을 누르면 각 사이트의 글쓰기 화면이 새 탭으로 열리고 문구가 채워져요. 카드 이미지는 그 화면에서 직접 첨부해 주세요.": "按下按鈕會在新分頁開啟各網站的撰寫畫面並填入文案。請在該畫面自行附上卡片圖片。", "성장 기록 공유": "分享成長記錄", "성장일기의 기록마다 공개·비공개를 따로 정할 수 있어요. 공개한 기록만 모아 이미지로 내려받거나, 기록 하나씩 이미지로 만들 수 있어요.": "成長日記的每筆記錄都可以分別設定公開·非公開。可以把公開的記錄集中下載為圖片，或逐筆做成圖片。", "추억 사진·영상 공유": "分享回憶照片·影片", "추억 보관함의 사진·영상도 항목마다 공개·비공개를 정할 수 있어요. 공개한 항목은 원본 파일을 내려받아, SNS 글에 직접 첨부해서 나눠요.": "回憶收藏盒的照片·影片也可以逐項設定公開·非公開。公開的項目請下載原始檔案，自行附加到 SNS 貼文中分享。", "공유 설정 — ": "分享設定 — ", "지금은 전부 비공개": "現在全部都是非公開", "친구 카드 공개 설정 바꾸기": "更改朋友卡片公開設定", "친구 카드를 공개로 바꿨어요. 공유 문구와 이미지에 들어가요.": "已將朋友卡片設為公開。會出現在分享文案和圖片中。", "친구 카드를 비공개로 바꿨어요.": "已將朋友卡片改回非公開。", "카드 이미지로 내보내기 (PNG)": "匯出卡片圖片（PNG）", "아직 공개한 항목이 없어요. 위에서 친구 카드나 아래 기록을 공개로 바꾸면, 그 내용으로 문구가 만들어져요.": "還沒有公開的項目。在上方把朋友卡片或下方的記錄設為公開，就會用那些內容建立文案。", "글쓰기 열기": "開啟撰寫畫面", "에 공유하기 (새 탭)": "分享（新分頁）", "문구 복사": "複製文案", "직접 붙여넣기": "自行貼上", "이미지로 내보내기": "匯出為圖片", "이 성장 기록 공개 설정 바꾸기": "更改這筆成長記錄的公開設定", "최근 20개 기록까지 보여요.": "只顯示最近 20 筆記錄。", "공개 기록 모아 이미지로 내보내기": "將公開記錄集中匯出為圖片", "보관함을 불러오지 못했어요.": "無法載入收藏盒。", "아직 보관한 사진·영상이 없어요.<br />추억 보관함 탭에서 먼저 추가해 보세요.": "還沒有收藏照片·影片。<br />請先到「回憶收藏盒」分頁新增。", "원본 내려받기": "下載原始檔案", "원본 파일을 내려받아 SNS에 직접 첨부하기": "下載原始檔案並自行附加到 SNS 貼文", "이 추억 공개 설정 바꾸기": "更改這份回憶的公開設定", "공개로 바꿨어요. 원본을 내려받아 SNS에 직접 첨부해 나누세요.": "已設為公開。請下載原始檔案並自行附加到 SNS 貼文分享。", "비공개로 바꿨어요.": "已改回非公開。", "최근 30개까지 보여요.": "只顯示最近 30 個項目。"}, "hk": {" 사진": " 相片", " 프로필과 보관함 사진·영상을 함께 지웠어요.": " 的個人檔案與收藏盒相片·影片已一併刪除。", " 프로필을 지웠어요. 사진·영상은 보관함 '전체 보기'에 그대로 남아 있어요.": " 的個人檔案已刪除。相片·影片仍保留在收藏盒的「全部檢視」中。", "반려동물 사진": "寵物相片", "백업을 복원했어요. 친구·코인·기록·사진이 백업 시점으로 돌아왔어요.": "備份已還原。朋友·金幣·記錄·相片已回到備份時的狀態。", "사진": "相片", "사진 추억": "相片回憶", "사진·영상": "相片·影片", "사진·영상 속 친구와 함께해요.": "與相片·影片中的朋友在一起。", "사진·영상: ": "相片·影片：", "사진·영상도 함께 지우기": "相片·影片也一併刪除", "사진·영상은 남기고 지우기": "保留相片·影片，只刪除個人檔案", "숨 참기": "閉氣", "아직 등록한 사진·영상이 없어요.<br />아래 버튼으로 ": "還未新增相片·影片。<br />用下面的按鈕上傳 ", "아직 보관한 사진·영상이 없어요.<br />'사진·영상 추가하기'로 첫 추억을 남겨보세요.": "還未收藏相片·影片。<br />用「新增相片·影片」留下第一份回憶吧。", "위치 정보(EXIF)가 제거된 사진이에요.": "這是已移除位置資訊（EXIF）的相片。", "의 사진이나 영상을 올려주세요.": "的相片或影片。", "이 사진은 위치 정보가 남아 있을 수 있어요.": "這張相片可能仍保留位置資訊。", "추억 보관함의 사진·영상도 함께 백업하기": "同時備份回憶收藏盒的相片·影片", "친구 사진·영상을 지울까요?": "要刪除朋友的相片·影片嗎？", "친구 사진·영상을 지웠어요. 보관함의 원본은 그대로 남아 있어요.": "已刪除朋友的相片·影片。收藏盒中的原始檔仍保留著。", "친구 사진이 커서 미리보기를 저장하지 못했어요. 보관함 원본에서 불러와 보여드릴게요.": "朋友的相片太大，無法儲存預覽。將從收藏盒的原始檔載入顯示。", "<b>사용할 권리가 있는 사진만 공유해주세요.</b> 다른 사람의 사진은 그 사람의 허락이 있을 때만 올려주세요. 영상은 위치 정보가 파일에 남아 있을 수 있으니, 나누기 전에 한 번 더 확인해 주세요.": "<b>請只分享你有權使用的相片。</b>他人的相片，請取得對方同意後再發布。影片可能仍保留位置資訊，分享前請再確認一次。", "추억 사진·영상 공유": "分享回憶相片·影片", "추억 보관함의 사진·영상도 항목마다 공개·비공개를 정할 수 있어요. 공개한 항목은 원본 파일을 내려받아, SNS 글에 직접 첨부해서 나눠요.": "回憶收藏盒的相片·影片也可以逐項設定公開·非公開。公開的項目請下載原始檔案，自行附加到 SNS 貼文分享。", "아직 보관한 사진·영상이 없어요.<br />추억 보관함 탭에서 먼저 추가해 보세요.": "還沒有收藏相片·影片。<br />請先到「回憶收藏盒」分頁新增。"}};
         function L3(ko, en, ja, tw, hk){
           if (currentLang === "zh-TW"){
             if (tw != null) return tw;
@@ -1377,7 +1385,7 @@
               sub: "내 AI 키를 연결하면 친구와 진짜 대화를 나눌 수 있어요. 연결하지 않으면 지금처럼 앱에 내장된 반응으로 이야기해요. 기본 제공자는 Gemini예요.",
               toggleOnLabel: "AI 연결 켜기", toggleOffLabel: "AI 연결 끄기",
               stateOn: "켜져 있어요", stateOff: "꺼져 있어요",
-              privacyNote: "<b>키는 이 기기에만 저장돼요.</b> Widdyou 서버로는 보내지 않아요. <b>AI를 켜면 대화 내용이 선택한 AI 회사로 전송돼요.</b> 끄면 전송이 바로 멈춰요.",
+              privacyNote: "<b>키는 이 기기에만 저장돼요.</b> Widdyou 서버로는 보내지 않아요. <b>AI를 켜면 대화 내용이 선택한 AI 회사로 전송돼요.</b> 끄면 전송이 바로 멈춰요. <b>키는 이 기기에 평문으로 저장돼요. 기기를 다른 사람과 공유하지 마세요.</b>",
               plainNote: "이 브라우저(웹 미리보기)에서는 키가 평문으로 저장돼요.",
               subNote: "채팅 구독(Claude Max·ChatGPT Plus·Gemini 앱)은 연결할 수 없어요. API 키는 제공자 콘솔에서 별도로 발급받아야 해요.",
               quotaNote: "Gemini 무료 키는 하루 500건까지 쓸 수 있어요(3.5 Flash-Lite 기준). 한도를 넘기면 내장 반응으로 답해요.",
@@ -1391,7 +1399,7 @@
               pasteBtn: "클립보드에서 가져오기", testBtn: "연결 테스트", deleteKeyBtn: "키 삭제",
               ageLabel: "Gemini 약관상 18세 이상만 사용할 수 있어요. 만 18세 이상입니다.",
               keyDeleteNote: "키 삭제는 이 기기에서만 지우는 것으로, 제공자 쪽 키를 무효화하는 것이 아니에요.",
-              recordsNote: "AI를 꺼도 대화 기록은 이 기기에 남아 있어요. 다시 켜면 이어서 대화할 수 있어요.",
+              recordsNote: "AI를 꺼도 대화 기록은 이 기기에 남아 있어요. 다시 켜면 이어서 대화할 수 있어요. 대화 기록은 백업 파일에 들어가지 않아요. 기기를 바꾸면 대화는 이어지지 않아요.",
               deleteAllChatsBtn: "모든 친구의 대화 기록 지우기",
               detailsLabel: "자세히 보기",
               statusNeedKey: "API 키를 입력한 뒤 연결 테스트를 눌러주세요.",
@@ -1444,10 +1452,23 @@
               crisisLeadSupport: "전문 상담사와 바로 이야기할 수 있어요. 혼자 견디지 않아도 돼요.",
               crisisEmergency: "긴급전화", crisisHotline109: "자살예방 상담전화 (24시간)", crisisHotline1577: "정신건강 상담전화", crisisLifeline988: "",
               crisisNeutral: "지금은 대화보다, 거주 지역의 위기 상담 기관에 연락해 도움을 받아주세요.",
+              gentleNote: "많이 힘들면 쉬어가도 돼요. 혼자 견디기 어려울 땐 자살예방 상담전화 109, 정신건강 상담전화 1577-0199로 연락할 수 있어요.",
               voiceToggle: "음성 대화", voiceMicLabel: "음성으로 입력하기",
               voiceListening: "듣고 있어요… 말해 보세요",
               voiceNoSpeech: "아무 소리도 듣지 못했어요. 다시 눌러서 말해 보세요.",
-              voiceNetError: "음성 인식에 연결하지 못했어요. 잠시 후 다시 시도해 주세요."
+              voiceNetError: "음성 인식에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.",
+              profileLabel: "친구 프로필 (선택) — AI 대화와 음성에만 쓰여요",
+              profileGender: "성별", profileAge: "연령대", profilePersona: "성격·말투",
+              profileNone: "선택 안 함",
+              profileFemale: "여성", profileMale: "남성",
+              profileAge20s: "20대", profileAge30s: "30대", profileAge40s: "40대", profileAge50plus: "50대 이상",
+              profileGentle: "다정하게", profileBright: "밝게", profileCalm: "차분하게",
+              profileNote: "고른 값은 AI 친구의 말투와 음성 선택에만 반영돼요. 고르지 않으면 지금처럼 기본 말투로 이야기해요. 사람 친구는 어른 캐릭터라 연령대는 20대부터만 있어요.",
+              stageChatTitle: "친구랑 이야기하기",
+              stageChatOffNote: "AI 연결을 켜면 친구랑 이야기할 수 있어요",
+              voiceNote: "음성 입력은 브라우저 음성 인식(구글 서버)을 써서 음성이 서버로 전송될 수 있어요. 음성 대화는 선택 기능이며 기본값은 꺼져 있어요.",
+              voiceUnsupported: "이 브라우저에서는 음성 인식을 쓸 수 없어요. 글자로 이야기해 주세요.",
+              voiceDenied: "마이크 권한이 거부됐어요. 브라우저 설정에서 마이크를 허용하면 음성으로 입력할 수 있어요."
             }
           },
           en: {
@@ -1493,7 +1514,7 @@
               sub: "Connect your own AI key to have real conversations with your companion. Without it, you chat with the app's built-in reactions, just like now. The default provider is Gemini.",
               toggleOnLabel: "Turn on AI connection", toggleOffLabel: "Turn off AI connection",
               stateOn: "On", stateOff: "Off",
-              privacyNote: "<b>Your key is stored only on this device.</b> It is never sent to a Widdyou server. <b>While AI is on, your conversation is sent to the AI company you chose.</b> Turning it off stops all sending right away.",
+              privacyNote: "<b>Your key is stored only on this device.</b> It is never sent to a Widdyou server. <b>While AI is on, your conversation is sent to the AI company you chose.</b> Turning it off stops all sending right away. <b>Keys are stored in plain text on this device. Don't share this device with others.</b>",
               plainNote: "In this browser (web preview), your key is stored in plain text.",
               subNote: "Chat subscriptions (Claude Max, ChatGPT Plus, the Gemini app) can't be connected. API keys must be issued separately in the provider's console.",
               quotaNote: "A Gemini free-tier key allows up to 500 requests a day (for 3.5 Flash-Lite). Past the limit, your companion answers with built-in reactions.",
@@ -1507,7 +1528,7 @@
               pasteBtn: "Paste from clipboard", testBtn: "Connection test", deleteKeyBtn: "Delete key",
               ageLabel: "Under Gemini's terms, only people aged 18 or older may use it. I am 18 or older.",
               keyDeleteNote: "Deleting a key removes it from this device only — it does not revoke the key with the provider.",
-              recordsNote: "Even with AI off, your conversation history stays on this device. Turn it back on to pick up where you left off.",
+              recordsNote: "Even with AI off, your conversation history stays on this device. Turn it back on to pick up where you left off. Chat history is not included in backup files, so conversations won't carry over to a new device.",
               deleteAllChatsBtn: "Delete all companions' chat history",
               detailsLabel: "Details",
               statusNeedKey: "Enter an API key, then tap Connection test.",
@@ -1560,10 +1581,23 @@
               crisisLeadSupport: "You can talk to a trained counselor right away. You don't have to carry this alone.",
               crisisEmergency: "Emergency", crisisHotline109: "", crisisHotline1577: "", crisisLifeline988: "Suicide and Crisis Lifeline (24/7)",
               crisisNeutral: "Please contact a crisis support service in your area for help right away.",
+              gentleNote: "If things feel heavy, it's okay to rest for a while. If it gets hard to carry alone, you can reach the Suicide and Crisis Lifeline at 988 any time.",
               voiceToggle: "Voice chat", voiceMicLabel: "Speak to type",
               voiceListening: "Listening… go ahead",
               voiceNoSpeech: "I didn't hear anything. Tap the mic and try again.",
-              voiceNetError: "Couldn't reach speech recognition. Please try again in a moment."
+              voiceNetError: "Couldn't reach speech recognition. Please try again in a moment.",
+              profileLabel: "Companion profile (optional) — used only for AI chats and voice",
+              profileGender: "Gender", profileAge: "Age group", profilePersona: "Personality · tone",
+              profileNone: "Not selected",
+              profileFemale: "Female", profileMale: "Male",
+              profileAge20s: "20s", profileAge30s: "30s", profileAge40s: "40s", profileAge50plus: "50s and older",
+              profileGentle: "Gently", profileBright: "Brightly", profileCalm: "Calmly",
+              profileNote: "Your choices only affect how your AI companion talks and which voice is used. If you skip this, your companion talks in the default tone. Human friends are adult characters, so ages start at 20s.",
+              stageChatTitle: "Chat with your companion",
+              stageChatOffNote: "Turn on the AI connection to chat with your companion",
+              voiceNote: "Voice input uses your browser's speech recognition (Google servers), so your voice may be sent to a server. Voice chat is optional and off by default.",
+              voiceUnsupported: "This browser doesn't support speech recognition. Please chat by typing instead.",
+              voiceDenied: "Microphone access was denied. Allow the microphone in your browser settings to use voice input."
             }
           },
           ja: {
@@ -1609,7 +1643,7 @@
               sub: "自分のAIキーをつなぐと、友だちと本当の会話ができます。つながなくても、今と同じようにアプリ内蔵の反応で話せます。標準の提供者はGeminiです。",
               toggleOnLabel: "AI連携をオンにする", toggleOffLabel: "AI連携をオフにする",
               stateOn: "オンになっています", stateOff: "オフになっています",
-              privacyNote: "<b>キーはこの端末にのみ保存されます。</b>Widdyouのサーバーには送信されません。<b>AIをオンにすると、会話内容が選んだAI会社に送信されます。</b>オフにすると送信はすぐに止まります。",
+              privacyNote: "<b>キーはこの端末にのみ保存されます。</b>Widdyouのサーバーには送信されません。<b>AIをオンにすると、会話内容が選んだAI会社に送信されます。</b>オフにすると送信はすぐに止まります。<b>キーはこの端末に平文で保存されます。端末を他の人と共有しないでください。</b>",
               plainNote: "このブラウザ（ウェブプレビュー）では、キーは平文で保存されます。",
               subNote: "チャット購読（Claude Max・ChatGPT Plus・Geminiアプリ）はつなげません。APIキーは提供者のコンソールで別途発行する必要があります。",
               quotaNote: "Geminiの無料キーは1日500件まで使えます（3.5 Flash-Lite基準）。上限を超えると内蔵の反応で答えます。",
@@ -1623,7 +1657,7 @@
               pasteBtn: "クリップボードから取り込む", testBtn: "接続テスト", deleteKeyBtn: "キーを削除",
               ageLabel: "Geminiの規約上、18歳以上のみ利用できます。満18歳以上です。",
               keyDeleteNote: "キーの削除はこの端末から消すだけで、提供者側のキーを無効にするものではありません。",
-              recordsNote: "AIをオフにしても、会話記録はこの端末に残ります。再びオンにすれば続きから話せます。",
+              recordsNote: "AIをオフにしても、会話記録はこの端末に残ります。再びオンにすれば続きから話せます。会話記録はバックアップファイルに含まれないため、端末を変えると会話は引き継がれません。",
               deleteAllChatsBtn: "すべての友だちの会話記録を消す",
               detailsLabel: "詳しく見る",
               statusNeedKey: "APIキーを入力してから、接続テストを押してください。",
@@ -1676,10 +1710,23 @@
               crisisLeadSupport: "専門の相談員とすぐに話せます。ひとりで抱え込まなくて大丈夫です。",
               crisisEmergency: "緊急電話", crisisHotline109: "", crisisHotline1577: "", crisisLifeline988: "",
               crisisNeutral: "今は会話よりも、お住まいの地域の危機相談機関に連絡して、助けを求めてください。",
+              gentleNote: "とてもつらいときは、少し休んでも大丈夫です。ひとりで抱えきれないときは、お住まいの地域の相談窓口に連絡してください。",
               voiceToggle: "音声会話", voiceMicLabel: "音声で入力",
               voiceListening: "聞いています…どうぞ",
               voiceNoSpeech: "何も聞こえませんでした。もう一度マイクを押して話してみてください。",
-              voiceNetError: "音声認識に接続できませんでした。少し待ってからもう一度お試しください。"
+              voiceNetError: "音声認識に接続できませんでした。少し待ってからもう一度お試しください。",
+              profileLabel: "友だちプロフィール（任意）— AIとの会話と音声にだけ使います",
+              profileGender: "性別", profileAge: "年代", profilePersona: "性格・話し方",
+              profileNone: "選ばない",
+              profileFemale: "女性", profileMale: "男性",
+              profileAge20s: "20代", profileAge30s: "30代", profileAge40s: "40代", profileAge50plus: "50代以上",
+              profileGentle: "やさしく", profileBright: "明るく", profileCalm: "落ち着いて",
+              profileNote: "選んだ内容は、AIの友だちの話し方と音声の選択にだけ反映されます。選ばなければ、今までどおり既定の話し方で話します。人間の友だちは大人のキャラクターなので、年代は20代からです。",
+              stageChatTitle: "友だちと話す",
+              stageChatOffNote: "AI連携をオンにすると、友だちと話せます",
+              voiceNote: "音声入力はブラウザの音声認識（Googleのサーバー）を使うため、音声がサーバーに送信されることがあります。音声会話は任意の機能で、初期設定はオフです。",
+              voiceUnsupported: "このブラウザでは音声認識を使えません。文字で話しかけてください。",
+              voiceDenied: "マイクの権限が拒否されました。ブラウザの設定でマイクを許可すると、音声で入力できます。"
             }
           },
           "zh-TW": {
@@ -1725,7 +1772,7 @@
               sub: "連接你自己的 AI 金鑰，就能和朋友真正對話。不連接時，就像現在一樣用 App 內建的反應聊天。預設提供者是 Gemini。",
               toggleOnLabel: "開啟 AI 連接", toggleOffLabel: "關閉 AI 連接",
               stateOn: "已開啟", stateOff: "已關閉",
-              privacyNote: "<b>金鑰只儲存在這台裝置。</b>不會傳送到 Widdyou 伺服器。<b>開啟 AI 後，對話內容會傳送到你選擇的 AI 公司。</b>關閉後會立即停止傳送。",
+              privacyNote: "<b>金鑰只儲存在這台裝置。</b>不會傳送到 Widdyou 伺服器。<b>開啟 AI 後，對話內容會傳送到你選擇的 AI 公司。</b>關閉後會立即停止傳送。<b>金鑰會以明文儲存在這台裝置上。請不要把裝置借給別人使用。</b>",
               plainNote: "在這個瀏覽器（網頁預覽）中，金鑰會以明文儲存。",
               subNote: "無法連接聊天訂閱（Claude Max·ChatGPT Plus·Gemini App）。API 金鑰需要在提供者的控制台另外申請。",
               quotaNote: "Gemini 免費金鑰每天最多可使用 500 次（以 3.5 Flash-Lite 為準）。超過上限後，會改用內建反應回答。",
@@ -1739,7 +1786,7 @@
               pasteBtn: "從剪貼簿貼上", testBtn: "連接測試", deleteKeyBtn: "刪除金鑰",
               ageLabel: "依 Gemini 條款，僅限年滿 18 歲者使用。我已年滿 18 歲。",
               keyDeleteNote: "刪除金鑰只是從這台裝置移除，並不會讓提供者那邊的金鑰失效。",
-              recordsNote: "即使關閉 AI，對話記錄仍會保留在這台裝置。重新開啟後可以接著聊。",
+              recordsNote: "即使關閉 AI，對話記錄仍會保留在這台裝置。重新開啟後可以接著聊。對話記錄不會包含在備份檔案中，換了裝置就無法繼續對話。",
               deleteAllChatsBtn: "刪除所有朋友的對話記錄",
               detailsLabel: "查看詳情",
               statusNeedKey: "請先輸入 API 金鑰，再按連接測試。",
@@ -1792,10 +1839,23 @@
               crisisLeadSupport: "你可以立即和專業諮詢人員談談。你不需要獨自承受。",
               crisisEmergency: "緊急電話", crisisHotline109: "", crisisHotline1577: "", crisisLifeline988: "",
               crisisNeutral: "現在先不要繼續對話，請聯絡你所在地區的危機諮詢機構尋求協助。",
+              gentleNote: "如果覺得很辛苦，休息一下也沒關係。如果一個人難以承受，請聯絡你所在地區的心理健康支援服務。",
               voiceToggle: "語音對話", voiceMicLabel: "用語音輸入",
               voiceListening: "正在聽你說話…請說",
               voiceNoSpeech: "沒有聽到聲音，請再按一次麥克風說說看。",
-              voiceNetError: "無法連接語音辨識，請稍後再試。"
+              voiceNetError: "無法連接語音辨識，請稍後再試。",
+              profileLabel: "朋友個人檔案（選填）——只用於 AI 對話和語音",
+              profileGender: "性別", profileAge: "年齡層", profilePersona: "個性·說話方式",
+              profileNone: "不選擇",
+              profileFemale: "女性", profileMale: "男性",
+              profileAge20s: "20 多歲", profileAge30s: "30 多歲", profileAge40s: "40 多歲", profileAge50plus: "50 歲以上",
+              profileGentle: "溫柔地", profileBright: "開朗地", profileCalm: "平靜地",
+              profileNote: "你選擇的內容只會影響 AI 朋友的說話方式和語音選擇。不選擇的話，就用預設的說話方式。由於人類朋友是成年角色，年齡層從 20 多歲開始。",
+              stageChatTitle: "和朋友聊聊",
+              stageChatOffNote: "開啟 AI 連接後，就能和朋友聊天了",
+              voiceNote: "語音輸入使用瀏覽器的語音辨識（Google 伺服器），語音可能會傳送到伺服器。語音對話是選用功能，預設為關閉。",
+              voiceUnsupported: "這個瀏覽器不支援語音辨識。請用文字聊天。",
+              voiceDenied: "麥克風權限已被拒絕。請在瀏覽器設定中允許麥克風，就能用語音輸入。"
             }
           }
         };
@@ -1816,6 +1876,11 @@
           humanNote: "「人類朋友」是 App 繪製的<b>插圖成年角色</b>，不是真實人物的相片。如果你想把真實人物的相片留在身邊，請在「我的相片·影片」中上載你有權使用的相片。插圖人類朋友可以免費陪伴你。",
           storageNote: "相片·影片不會上載到伺服器，只儲存在<b>這台裝置（手機）的瀏覽器儲存空間（IndexedDB）</b>。因此在其他裝置上看不到，清除瀏覽器資料或刪除 App 時亦可能一併被刪除。珍貴的原始檔案請同時保留在手機的相片 App 中。較長的影片會佔用較多裝置空間，建議使用短片。相片會以<b>已移除位置資料（EXIF）</b>的狀態儲存——位置資料不會被儲存。影片無法移除位置資料，可能會原樣保留。想和家人分享時，請使用每個項目的<b>「匯出」</b>按鈕直接傳送檔案——這是不經伺服器的手動分享。朋友的新增與刪除由使用這台裝置的<b>1 位主要管理者</b>負責。",
           syncNotice: "Widdyou 嘅紀錄只係儲喺呢部裝置入面，唔會自動同其他裝置同步，用備份檔轉移嗰陣，其中一邊嘅紀錄可能會成個被取代。相片·影片都只係喺呢部裝置入面。",
+          ai: Object.assign({}, I18N["zh-TW"].ai, {
+            privacyNote: "<b>金鑰只儲存在呢部裝置。</b>唔會傳送到 Widdyou 伺服器。<b>開啟 AI 之後，對話內容會傳送到你選擇嘅 AI 公司。</b>關閉之後會即刻停止傳送。<b>金鑰會以明文儲存在呢部裝置。請唔好將裝置借畀其他人使用。</b>",
+            recordsNote: "就算關閉 AI，對話記錄都會保留喺呢部裝置。重新開啟之後可以繼續傾。不過對話記錄唔會包含喺備份檔案入面，換咗裝置就接續唔到對話。",
+            gentleNote: "如果覺得好辛苦，休息吓都唔緊要。如果一個人頂唔順，請聯絡你所在地區嘅心理健康支援服務。"
+          }),
         });
 
         var LANG_DATA = {
@@ -2063,6 +2128,31 @@
           var LANG_LABELS = {"ko":"한국어","en":"English","ja":"日本語","zh-TW":"繁體中文（台灣）","zh-HK":"繁體中文（香港）"};
           var langBtnLabel = document.querySelector("#langBtnLabel"); if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[currentLang] || "한국어";
           document.querySelectorAll("#langMenu button").forEach(function(b){ b.setAttribute("aria-checked", b.getAttribute("data-lang") === currentLang ? "true" : "false"); });
+          /* aria-labels (I-4) */
+          var walletEl = document.querySelector(".wallet"); if (walletEl) walletEl.setAttribute("aria-label", L3("보유 재화", "Owned currency", "保有中の通貨", "擁有的貨幣", "擁有嘅貨幣"));
+          var stageEl = document.querySelector("section.stage"); if (stageEl) stageEl.setAttribute("aria-label", L3("내 친구", "My companion", "わたしの友だち", "我的朋友", "我嘅朋友"));
+          [["#petNameInput", "친구 이름", "Companion name", "友だちの名前", "朋友名字", "朋友名"],
+           ["#photoInput", "반려동물 사진 또는 영상 선택", "Choose a pet photo or video", "ペットの写真または動画を選択", "選擇寵物照片或影片", "選擇寵物相片或影片"],
+           [".tabs", "셀프케어 메뉴", "Self-care menu", "セルフケアメニュー", "自我照顧選單", "自我照顧選單"],
+           ["#moodRow", "기분 선택", "Choose a mood", "気分を選ぶ", "選擇心情", "選擇心情"],
+           ["#newGoalInput", "새 목표", "New goal", "新しい目標", "新增目標", "新增目標"],
+           ["#patternSeg", "호흡 패턴", "Breathing pattern", "呼吸パターン", "呼吸模式", "呼吸模式"],
+           ["#journalText", "일기 내용", "Journal entry", "日記の内容", "日記內容", "日記內容"],
+           ["#growthText", "성장일기 내용", "Growth diary entry", "成長日記の内容", "成長日記內容", "成長日記內容"],
+           ["#mediaInput", "추억 사진 또는 영상 선택", "Choose a memory photo or video", "思い出の写真または動画を選択", "選擇回憶照片或影片", "選擇回憶相片或影片"],
+           [".ad-slot", "광고 영역", "Ad area", "広告エリア", "廣告區域", "廣告區域"],
+           ["#newPetSpeciesGrid", "새 친구 종류 선택", "Choose a new companion type", "新しい友だちの種類を選択", "選擇新朋友類型", "選擇新朋友類型"],
+           ["#chatInput", "친구에게 보낼 말", "Message to your companion", "友だちに送る言葉", "要傳給朋友的話", "要傳畀朋友嘅話"],
+           ["#chatPanelInput", "친구에게 보낼 말", "Message to your companion", "友だちに送る言葉", "要傳給朋友的話", "要傳畀朋友嘅話"]].forEach(function(row){
+            var el = document.querySelector(row[0]);
+            if (el) el.setAttribute("aria-label", L3(row[1], row[2], row[3], row[4], row[5]));
+          });
+          /* ad badge (I-5) */
+          var adBadge = document.getElementById("adBadge"); if (adBadge) adBadge.textContent = "AD · " + L3("광고", "Ad", "広告", "廣告", "廣告");
+          /* new-companion species label (I-7) */
+          setText("#newPetSpeciesLabel", L3("어떤 친구인가요?", "What kind of companion?", "どんな友だちですか？", "是什麼樣的朋友？", "係咩朋友？"));
+          /* confirm modal default title, defensive (I-9) */
+          setText("#confirmTitle", L3("확인", "Confirm", "確認", "確認", "確認"));
           if (typeof renderBackupTexts === "function") renderBackupTexts();
           if (typeof renderAiTexts === "function") renderAiTexts();
         }
@@ -2380,6 +2470,22 @@
           if (Array.isArray(p.growthLog)) out.growthLog = p.growthLog.filter(function(en){ return en && typeof en.text === "string"; }).slice(0, 100);
           return out;
         }
+        /* S-4: a damaged save is preserved under a dated key before starting fresh,
+           and the user is told before the first saveState can overwrite it. */
+        function corruptSaveKey(){
+          var d = new Date();
+          function p2(n){ return (n < 10 ? "0" : "") + n; }
+          return SAVE_KEY + "-corrupt-" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+        }
+        function preserveCorruptSave(raw){
+          if (!raw) return;
+          try { window.localStorage.setItem(corruptSaveKey(), raw); } catch (e) {}
+        }
+        function corruptSaveToast(){
+          setTimeout(function(){
+            toast(L3("저장된 기록을 읽지 못했어요. 손상된 기록은 그대로 두고 새로 시작합니다.", "Couldn't read your saved records. The damaged records were left untouched, and we're starting fresh.", "保存された記録を読み取れませんでした。壊れた記録はそのまま残し、新しく始めます。", "無法讀取已儲存的記錄。已損壞的記錄會原樣保留，並重新開始。", "讀唔到已儲存嘅記錄。已損壞嘅記錄會原樣保留，並重新開始。"));
+          }, 600);
+        }
         function loadState(){
           var raw = null;
           try { raw = window.localStorage.getItem(SAVE_KEY); } catch (e) { raw = null; }
@@ -2391,11 +2497,11 @@
           }
           try {
             var d = JSON.parse(raw);
-            if (!d || typeof d !== "object") return;
+            if (!d || typeof d !== "object"){ preserveCorruptSave(raw); corruptSaveToast(); return; }
             if (typeof d.coins === "number" && isFinite(d.coins) && d.coins >= 0) state.coins = Math.floor(d.coins);
             if (Array.isArray(d.pets) && d.pets.length){
               pets = d.pets.map(sanitizePet).filter(Boolean);
-              if (!pets.length) pets = [snapshotPet()];
+              if (!pets.length){ preserveCorruptSave(raw); corruptSaveToast(); pets = [snapshotPet()]; }
               var target = pets.filter(function(p){ return p.id === d.activePetId; })[0] || pets[0];
               if (typeof d.lastVisit === "string") lastVisitDate = d.lastVisit;
               rewards = (d.rewards && typeof d.rewards === "object") ? sanitizeRewards(d.rewards) : rewardsFromPets(pets);
@@ -2423,7 +2529,9 @@
             rewards = (d.rewards && typeof d.rewards === "object") ? sanitizeRewards(d.rewards) : rewardsFromPet(legacy);
             applyPet(legacy);
             if (!growthLog.length) addGrowth(currentLang === "ko" ? state.petName + waGwa(state.petName) + " 함께한 기록이에요." : L3("", "Records of your time with " + state.petName + ".", state.petName + "と一緒に過ごした記録です。", "與 " + state.petName + " 一起度過的記錄。"), "start");
-          } catch (e) { /* corrupted save: start fresh */
+          } catch (e) { /* corrupted save: preserve the original, tell the user, start fresh */
+            preserveCorruptSave(raw);
+            corruptSaveToast();
             if (!pets.length){ activePetId = makePetId(); pets = [snapshotPet()]; }
           }
         }
@@ -2828,7 +2936,13 @@
             dot.textContent = i < idx ? "✓" : String(i + 1);
             var nm = document.createElement("span");
             nm.className = "rm-name";
-            nm.textContent = currentLang === "en" ? "Stage " + (i + 1) + " " + shortNames[i] : (currentLang === "ja" ? "ステージ" + (i + 1) + " " + shortNames[i] : ((currentLang === "zh-TW" || currentLang === "zh-HK") ? "第" + (i + 1) + "階段 " + shortNames[i] : (i + 1) + "단계 " + shortNames[i]));
+            var nmNo = document.createElement("span");
+            nmNo.className = "rm-stage";
+            nmNo.textContent = currentLang === "en" ? "Stage " + (i + 1) : (currentLang === "ja" ? "ステージ" + (i + 1) : ((currentLang === "zh-TW" || currentLang === "zh-HK") ? "第" + (i + 1) + "階段" : (i + 1) + "단계"));
+            var nmTx = document.createElement("span");
+            nmTx.className = "rm-short";
+            nmTx.textContent = shortNames[i];
+            nm.appendChild(nmNo); nm.appendChild(nmTx);
             var xpEl = document.createElement("span");
             xpEl.className = "rm-xp";
             xpEl.textContent = s.min + " XP";
@@ -3464,9 +3578,9 @@
             if (pendingNewPetPhoto){
               var picked = pendingNewPetPhoto; pendingNewPetPhoto = null;
               handleMediaFiles([picked], true);
-            } else {
-              $("photoInput").click();
             }
+            /* F-3: no photo picked → finish with the empty state. Do NOT reopen
+               the picker here; the stage placeholder already guides to upload. */
           }
         });
         $("petDeleteBtn").addEventListener("click", function(){
@@ -3890,40 +4004,68 @@
           var arr = Array.prototype.slice.call(files || []);
           if (!arr.length) return;
           var added = 0, firstItem = null, failures = [];
-          var jobs = arr.map(function(file){
+          var preps = arr.map(function(file){
             var kind = file.type.indexOf("video/") === 0 ? "video" : (file.type.indexOf("image/") === 0 ? "image" : "");
             var label = file.name || "이름 없는 파일";
-            if (!kind){ failures.push(label + L3(": 사진·영상 파일만 추가할 수 있어요", ": only photo/video files can be added", "：写真・動画ファイルだけ追加できます")); return Promise.resolve(); }
+            var entry = { file: file, kind: kind, label: label, prep: null, res: null };
+            if (!kind){ failures.push(label + L3(": 사진·영상 파일만 추가할 수 있어요", ": only photo/video files can be added", "：写真・動画ファイルだけ追加できます")); return entry; }
             var limit = kind === "video" ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
             if (file.size > limit){
               failures.push(label + L3(": 파일이 너무 커요 (", ": file is too large (", "：ファイルが大きすぎます（") + fmtSize(file.size) + L3(" / 최대 ", " / max ", " / 最大 ") + fmtSize(limit) + ")");
-              return Promise.resolve();
+              return entry;
             }
-            var prep = kind === "image"
+            entry.prep = kind === "image"
               ? stripImageExif(file)
               : Promise.resolve({ blob: file, stripped: false });
-            return prep.then(function(res){
-              return mediaAdd(res.blob, kind, file.name, kind === "image" ? res.stripped : false).then(function(item){
+            return entry;
+          });
+          function commit(list){
+            var jobs = list.map(function(entry){
+              if (!entry.prep || !entry.res) return Promise.resolve();
+              return mediaAdd(entry.res.blob, entry.kind, entry.file.name, entry.kind === "image" ? entry.res.stripped : false).then(function(item){
                 added++;
                 if (!firstItem) firstItem = item;
+              }).catch(function(){
+                failures.push(entry.label + L3(": 저장에 실패했어요. 기기 저장 공간을 확인하고 다시 시도해 주세요", ": saving failed. Check your device storage and try again", "：保存に失敗しました。端末の容量を確認して、もう一度試してください"));
               });
-            }).catch(function(){
-              failures.push(label + L3(": 저장에 실패했어요. 기기 저장 공간을 확인하고 다시 시도해 주세요", ": saving failed. Check your device storage and try again", "：保存に失敗しました。端末の容量を確認して、もう一度試してください"));
             });
-          });
-          Promise.all(jobs).then(function(){
-            if (added) renderMedia();
-            if (makePet && firstItem) setAsPet(firstItem);
-            else if (added){
-              addGrowth(L3(state.petName + "의 사진·영상 " + added + "개를 추억 보관함에 담았어요.", added + " photo(s)/video(s) of " + state.petName + " were added to the memory box.", state.petName + "の写真・動画 " + added + "件を思い出ボックスに入れました。", state.petName + " 的照片·影片共 " + added + " 個已存入回憶收藏盒。", state.petName + " 的相片·影片共 " + added + " 個已存入回憶收藏盒。"), "media");
-              renderGrowth(); saveState();
-              toast(L3("추억 보관함에 " + added + "개를 담았어요. 이 기기에만 저장돼요.", added + " item(s) added to the memory box. Stored on this device only.", "思い出ボックスに " + added + "件入れました。この端末にのみ保存されます。", "已將 " + added + " 個存入回憶收藏盒。只儲存在這台裝置。"));
-            }
-            if (failures.length){
-              setTimeout(function(){
-                toast(failures[0] + (failures.length > 1 ? L3(" 외 ", " and ", "、ほか ") + (failures.length - 1) + L3("건도 실패했어요.", " more also failed.", "件も失敗しました。") : ""));
-              }, added ? 2800 : 0);
-            }
+            Promise.all(jobs).then(function(){
+              if (added) renderMedia();
+              if (makePet && firstItem) setAsPet(firstItem);
+              else if (added){
+                addGrowth(L3(state.petName + "의 사진·영상 " + added + "개를 추억 보관함에 담았어요.", added + " photo(s)/video(s) of " + state.petName + " were added to the memory box.", state.petName + "の写真・動画 " + added + "件を思い出ボックスに入れました。", state.petName + " 的照片·影片共 " + added + " 個已存入回憶收藏盒。", state.petName + " 的相片·影片共 " + added + " 個已存入回憶收藏盒。"), "media");
+                renderGrowth(); saveState();
+                toast(L3("추억 보관함에 " + added + "개를 담았어요. 이 기기에만 저장돼요.", added + " item(s) added to the memory box. Stored on this device only.", "思い出ボックスに " + added + "件入れました。この端末にのみ保存されます。", "已將 " + added + " 個存入回憶收藏盒。只儲存在這台裝置。"));
+              }
+              if (failures.length){
+                setTimeout(function(){
+                  toast(failures[0] + (failures.length > 1 ? L3(" 외 ", " and ", "、ほか ") + (failures.length - 1) + L3("건도 실패했어요.", " more also failed.", "件も失敗しました。") : ""));
+                }, added ? 2800 : 0);
+              }
+            });
+          }
+          Promise.all(preps.map(function(entry){
+            if (!entry.prep) return Promise.resolve();
+            return entry.prep.then(function(res){ entry.res = res; }).catch(function(){ entry.res = { blob: entry.file, stripped: false }; });
+          })).then(function(){
+            /* S-5: an image whose EXIF could not be stripped (decode failure etc.)
+               is only stored after the user explicitly agrees — videos are
+               excluded, they are never re-encoded by design. */
+            var risky = preps.filter(function(entry){ return entry.prep && entry.kind === "image" && entry.res && !entry.res.stripped; });
+            if (!risky.length){ commit(preps); return; }
+            openConfirm({
+              title: L3("위치 정보를 제거하지 못했어요", "Couldn't remove location data", "位置情報を取り除けませんでした"),
+              text: L3("사진 " + risky.length + "장은 위치 정보(EXIF)를 제거하지 못했어요. 그대로 저장하면 위치 정보가 파일에 남을 수 있어요. 그래도 저장할까요?", "Couldn't remove location data (EXIF) from " + risky.length + " photo(s). Saving them as-is may leave location data in the file. Save anyway?", "写真 " + risky.length + "枚の位置情報（EXIF）を取り除けませんでした。そのまま保存すると、位置情報がファイルに残る場合があります。それでも保存しますか？"),
+              buttons: [
+                { label: L3("저장 안 하기", "Don't save", "保存しない"), cls: "btn ghost", value: "skip" },
+                { label: L3("그래도 저장하기", "Save anyway", "それでも保存する"), cls: "btn coral", value: "save" }
+              ],
+              onPick: function(v){
+                if (v === "save"){ commit(preps); return; }
+                failures.push(L3("위치 정보를 제거하지 못한 사진 " + risky.length + "장은 저장하지 않았어요.", "Didn't save " + risky.length + " photo(s) whose location data couldn't be removed.", "位置情報を取り除けなかった写真 " + risky.length + "枚は保存しませんでした。"));
+                commit(preps.filter(function(entry){ return risky.indexOf(entry) < 0; }));
+              }
+            });
           });
         }
         $("mediaAddBtn").addEventListener("click", function(){ $("mediaInput").click(); });
@@ -4044,7 +4186,7 @@
         function growthShareText(){
           var list = publicGrowthEntries().slice(0, 3);
           if (!list.length) return "";
-          var out = L3(state.petName + "의 성장 기록", state.petName + "'s growth record", state.petName + "の成長記録") + "\n";
+          var out = state.petName + L3("의 성장 기록", "'s growth record", "の成長記録", "的成長記錄", "的成長記錄") + "\n";
           out += list.map(function(en){
             var t = en.text || "";
             if (t.length > 90) t = t.slice(0, 90) + "…";
@@ -4280,7 +4422,7 @@
           /* stage shortcut button */
           var stageBtn = $("stageShareBtn");
           var pubCount = (state.sharePublic ? 1 : 0) + publicGrowthEntries().length + publicMediaItems().length;
-          if (stageBtn) stageBtn.textContent = L3("공유 설정 — ", "Sharing — ", "共有設定 — ") + (pubCount ? L3("공개 항목 " + pubCount + "개", pubCount + " public item(s)", "公開項目 " + pubCount + "件") : L3("지금은 전부 비공개", "everything is private", "今はすべて非公開"));
+          if (stageBtn) stageBtn.textContent = L3("공유 설정 — ", "Sharing — ", "共有設定 — ", "分享設定 — ", "分享設定 — ") + (pubCount ? L3("공개 항목 " + pubCount + "개", pubCount + " public item(s)", "公開項目 " + pubCount + "件", "公開項目 " + pubCount + " 個", "公開項目 " + pubCount + " 個") : L3("지금은 전부 비공개", "everything is private", "今はすべて非公開", "現在全部都是非公開", "而家全部都係非公開"));
           /* card preview */
           var st = currentStages()[stageIndex()];
           var prev = $("shareCardPreview");
@@ -4385,7 +4527,7 @@
           gAll.addEventListener("click", function(){ exportGrowthImage(publicGrowthEntries()); });
           var gNote = document.createElement("span");
           gNote.className = "reward-note"; gNote.style.marginBottom = "0";
-          gNote.textContent = L3("공개 " + pubG.length + "개 / 전체 " + growthLog.length + "개", pubG.length + " public / " + growthLog.length + " total", "公開 " + pubG.length + "件 / 全体 " + growthLog.length + "件");
+          gNote.textContent = L3("공개 " + pubG.length + "개 / 전체 " + growthLog.length + "개", pubG.length + " public / " + growthLog.length + " total", "公開 " + pubG.length + "件 / 全体 " + growthLog.length + "件", "公開 " + pubG.length + " 個 / 全部 " + growthLog.length + " 個", "公開 " + pubG.length + " 個 / 全部 " + growthLog.length + " 個");
           gc.appendChild(gAll); gc.appendChild(gNote);
           /* media list */
           var ml = $("shareMediaList");
@@ -4534,6 +4676,7 @@
         var BACKUP_SCHEMA = 1;
         var LAST_BACKUP_KEY = "pogeun-dungji-last-backup";
         var PBKDF2_ITER = 200000;
+        var PBKDF2_ITER_MAX = 1000000; /* S-11: never trust a file's kdf.iterations above this */
 
         function bufToB64(buf){
           var bytes = new Uint8Array(buf);
@@ -4658,6 +4801,7 @@
           a.remove();
           setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
         }
+        var BACKUP_MEDIA_WARN_BYTES = 100 * 1024 * 1024; /* S-6: warn above 100MB of media */
         function doBackupExport(){
           var includeMedia = $("backupIncludeMedia") ? $("backupIncludeMedia").checked : true;
           var password = $("backupPassword") ? ($("backupPassword").value || "") : "";
@@ -4667,26 +4811,57 @@
           }
           var btn = $("backupExportBtn");
           if (btn) btn.disabled = true;
-          return buildBackupPayload(includeMedia).then(function(payload){
-            if (password) return encryptBackupPayload(payload, password);
-            return sha256Hex(JSON.stringify(payload)).then(function(checksum){
-              return {
-                format: BACKUP_FORMAT, schemaVersion: BACKUP_SCHEMA, appVersion: APP_VERSION,
-                encrypted: false, exportedAt: payload.exportedAt, checksum: checksum, payload: payload
-              };
+          function run(include){
+            return buildBackupPayload(include).then(function(payload){
+              if (password) return encryptBackupPayload(payload, password);
+              return sha256Hex(JSON.stringify(payload)).then(function(checksum){
+                return {
+                  format: BACKUP_FORMAT, schemaVersion: BACKUP_SCHEMA, appVersion: APP_VERSION,
+                  encrypted: false, exportedAt: payload.exportedAt, checksum: checksum, payload: payload
+                };
+              });
+            }).then(function(env){
+              downloadBackupFile(env);
+              try { window.localStorage.setItem(LAST_BACKUP_KEY, new Date().toISOString()); } catch (e) {}
+              renderBackupStatus();
+              toast(L3("백업 파일을 내보냈어요. 기기 변경 전에 안전한 곳에 보관해 주세요.", "Backup file exported. Keep it somewhere safe before changing devices.", "バックアップファイルを書き出しました。端末を変える前に、安全な場所に保管してください。"));
+              return true;
+            }).catch(function(){
+              toast(L3("백업 파일을 만들지 못했어요. 저장 공간을 확인하고 다시 시도해 주세요.", "Could not create the backup file. Check your storage space and try again.", "バックアップファイルを作成できませんでした。容量を確認して、もう一度お試しください。"));
+              return false;
+            }).then(function(ok){
+              if (btn) btn.disabled = false;
+              return ok;
             });
-          }).then(function(env){
-            downloadBackupFile(env);
-            try { window.localStorage.setItem(LAST_BACKUP_KEY, new Date().toISOString()); } catch (e) {}
-            renderBackupStatus();
-            toast(L3("백업 파일을 내보냈어요. 기기 변경 전에 안전한 곳에 보관해 주세요.", "Backup file exported. Keep it somewhere safe before changing devices.", "バックアップファイルを書き出しました。端末を変える前に、安全な場所に保管してください。"));
-            return true;
-          }).catch(function(){
-            toast(L3("백업 파일을 만들지 못했어요. 저장 공간을 확인하고 다시 시도해 주세요.", "Could not create the backup file. Check your storage space and try again.", "バックアップファイルを作成できませんでした。容量を確認して、もう一度お試しください。"));
-            return false;
-          }).then(function(ok){
-            if (btn) btn.disabled = false;
-            return ok;
+          }
+          if (!includeMedia) return run(false);
+          /* S-6: media is base64-inflated into one JSON string, so a large
+             memory box can kill the export. Warn first, keep the choice. */
+          return mediaLoadAll().then(function(){
+            var total = mediaItems.reduce(function(s, it){ return s + ((it && (it.size || (it.blob && it.blob.size) || 0)) || 0); }, 0);
+            if (total <= BACKUP_MEDIA_WARN_BYTES) return run(true);
+            return new Promise(function(resolve){
+              openConfirm({
+                title: L3("미디어가 커서 백업이 실패할 수 있어요", "The media is large, so this backup may fail", "メディアが大きいため、バックアップに失敗する可能性があります"),
+                text: L3("추억 보관함 미디어가 " + fmtSize(total) + "예요. 사진·영상을 함께 백업하면 파일이 너무 커져서 백업이 실패할 수 있어요. 미디어 제외 백업을 권해요.", "The memory box holds " + fmtSize(total) + " of media. Including photos and videos can make the file too large and the backup may fail. A backup without media is recommended.", "思い出ボックスのメディアは " + fmtSize(total) + " です。写真・動画を含めるとファイルが大きくなりすぎて、バックアップに失敗する可能性があります。メディアを含まないバックアップをおすすめします。"),
+                buttons: [
+                  { label: L3("미디어 제외하고 백업", "Back up without media", "メディアを除いてバックアップ"), cls: "btn coral", value: "exclude" },
+                  { label: L3("미디어 포함해서 백업", "Back up with media anyway", "メディアを含めてバックアップ"), cls: "btn", value: "include" },
+                  { label: L3("취소", "Cancel", "キャンセル"), cls: "btn ghost", value: "cancel" }
+                ],
+                onPick: function(v){
+                  if (v === "exclude"){
+                    if ($("backupIncludeMedia")) $("backupIncludeMedia").checked = false;
+                    run(false).then(resolve);
+                  } else if (v === "include"){
+                    run(true).then(resolve);
+                  } else {
+                    if (btn) btn.disabled = false;
+                    resolve(false);
+                  }
+                }
+              });
+            });
           });
         }
 
@@ -4716,21 +4891,34 @@
           var pw = $("backupPassword");
           var warn = $("backupPlainWarn");
           if (!pw || !warn) return;
-          var has = (pw.value || "").length > 0;
-          warn.style.display = has ? "none" : "";
-          if (!has){
+          var len = (pw.value || "").length;
+          if (!len){
+            warn.style.display = "";
             warn.innerHTML = L3("비밀번호를 정하지 않으면 암호화되지 않은 파일로 저장돼요. 이 파일에는 기분 기록·일기 같은 <b>개인 기록이 들어 있으니</b>, 아무나 볼 수 없는 곳에 보관해 주세요.", "Without a password, the file is saved unencrypted. It contains <b>personal records such as mood entries and journal writing</b>, so please keep it somewhere others can't open it.", "パスワードを決めないと、暗号化されていないファイルとして保存されます。このファイルには気分記録や日記のような<b>個人的な記録が入っている</b>ので、他の人が見られない場所に保管してください。");
+          } else if (len < 4){
+            /* S-11: short passwords are still accepted, but the user is warned */
+            warn.style.display = "";
+            warn.innerHTML = L3("비밀번호가 너무 짧아요. <b>4자 이상</b>으로 정해 주세요. 8자 이상이면 더 안전해요.", "That password is very short. Please use <b>at least 4 characters</b> — 8 or more is safer.", "パスワードが短すぎます。<b>4文字以上</b>にしてください。8文字以上だとより安全です。");
+          } else if (len < 8){
+            warn.style.display = "";
+            warn.innerHTML = L3("비밀번호는 <b>8자 이상</b>으로 정하면 더 안전해요.", "A password of <b>8 or more characters</b> is safer.", "パスワードは<b>8文字以上</b>にするとより安全です。");
+          } else {
+            warn.style.display = "none";
           }
         }
         function renderBackupTexts(){
+          setText("#backupModalTitle", L3("백업 가져오기", "Import backup", "バックアップを読み込む", "匯入備份", "匯入備份"));
+          setText("#backupModalPwLabel", L3("백업 비밀번호", "Backup password", "バックアップのパスワード", "備份密碼", "備份密碼"));
           setText("#backupTitle", L3("백업 · 복원", "Backup & restore", "バックアップ・復元"));
           setText("#backupSub", L3("기록은 이 기기에만 저장돼요. 백업 파일을 만들어 직접 보관해 두면, 기기를 바꾸거나 브라우저 데이터가 지워져도 그 파일로 다시 복원할 수 있어요. 백업 파일도 서버로 전송되지 않고, 여러분이 고른 곳에만 저장돼요.", "Records live only on this device. Save a backup file and keep it yourself, and you can restore from it after changing devices or if browser data is cleared. The backup file is never sent to a server either — it is saved only where you choose.", "記録はこの端末にのみ保存されます。バックアップファイルを作ってご自身で保管しておけば、端末を変えたりブラウザのデータが消えたりしても、そのファイルから復元できます。バックアップファイルもサーバーには送信されず、ご自身が選んだ場所にだけ保存されます。"));
           setText("#backupIncludeMediaLabel", L3("추억 보관함의 사진·영상도 함께 백업하기", "Also back up photos and videos in the memory box", "思い出ボックスの写真・動画も一緒にバックアップする"));
           setText("#backupPwLabel", L3("백업 비밀번호 (선택)", "Backup password (optional)", "バックアップのパスワード（任意）"));
-          setPh("#backupPassword", L3("비밀번호를 정하면 파일이 암호화돼요", "Set a password to encrypt the file", "パスワードを決めるとファイルが暗号化されます"));
+          setPh("#backupPassword", L3("비밀번호를 정하면 파일이 암호화돼요 (4자 이상 권장)", "Set a password to encrypt the file (4+ characters recommended)", "パスワードを決めるとファイルが暗号化されます（4文字以上を推奨）"));
           setText("#backupExportBtn", L3("백업 파일 내보내기 (.json)", "Export backup file (.json)", "バックアップファイルを書き出す（.json）"));
           setText("#backupImportBtn", L3("백업 파일 가져오기", "Import backup file", "バックアップファイルを読み込む"));
+          setText("#wipeAllBtn", L3("모든 데이터 지우기", "Erase all data", "すべてのデータを消す", "清除所有資料", "清除所有資料"));
           setText("#backupPremiumNote", L3("프리미엄 구매 상태는 백업 파일에 포함되지 않아요. 프리미엄은 네이티브 출시 후 스토어 구매 복원으로 연결됩니다.", "Premium purchase status is not included in the backup file. After the native app launches, Premium will be restored through store purchase restoration.", "プレミアムの購入状態はバックアップファイルに含まれません。プレミアムは、ネイティブアプリのリリース後、ストアの購入復元で連携されます。"));
+          setText("#backupChatNote", L3("대화 기록은 백업 파일에 들어가지 않아요. 기기를 바꾸면 대화는 이어지지 않아요.", "Chat history is not included in backup files. Conversations won't carry over to a new device.", "会話記録はバックアップファイルに含まれません。端末を変えると会話は引き継がれません。", "對話記錄不會包含在備份檔案中。換了裝置就無法繼續對話。", "對話記錄唔會包含喺備份檔案入面。換咗裝置就接續唔到對話。"));
           setText("#backupRestoreWarn", L3("복원하면 지금 이 기기의 기록이 백업 내용으로 통째로 덮어써져요. 복원하기 전에 지금 기기의 기록을 먼저 백업해 두세요. 사진·영상을 제외한 백업으로 복원하면 이 기기 추억 보관함의 사진·영상이 지워질 수 있어요.", "Restoring replaces all records on this device with the backup's contents. Back up this device's records first before restoring. Restoring from a backup made without photos and videos can delete the photos and videos in this device's memory box.", "復元すると、今この端末にある記録がバックアップの内容ですべて置き換わります。復元する前に、今の端末の記録を先にバックアップしておきましょう。写真・動画を含まないバックアップから復元すると、この端末の思い出ボックスの写真・動画が消えることがあります。", "還原會將這台裝置上的紀錄全部取代為備份檔的內容。還原前，請先備份這台裝置的紀錄。用不含照片·影片的備份檔還原，可能會刪除這台裝置回憶收藏盒裡的照片·影片。", "還原會將呢部裝置上面嘅紀錄成個取代做備份檔嘅內容。還原之前，請先備份呢部裝置嘅紀錄。用唔包括相片·影片嘅備份檔還原，可能會刪除呢部裝置回憶收藏盒入面嘅相片·影片。"));
           var fi = $("backupImportInput");
           if (fi) fi.setAttribute("aria-label", L3("백업 파일 선택", "Choose a backup file", "バックアップファイルを選ぶ"));
@@ -4766,6 +4954,7 @@
             var b = document.createElement("button");
             b.type = "button";
             b.className = bd.cls || "btn";
+            if (bd.id) b.id = bd.id;
             b.textContent = bd.label;
             b.style.flex = "1";
             b.addEventListener("click", bd.onClick);
@@ -4787,6 +4976,7 @@
         function decryptBackupEnvelope(env, password){
           if (!env.kdf || !env.cipher || typeof env.data !== "string") return Promise.reject(new Error("bad-envelope"));
           var iter = (typeof env.kdf.iterations === "number" && env.kdf.iterations > 0) ? env.kdf.iterations : PBKDF2_ITER;
+          if (iter > PBKDF2_ITER_MAX) iter = PBKDF2_ITER_MAX; /* S-11: cap — a hostile file must not stall decryption */
           var salt = b64ToBytes(env.kdf.salt);
           var iv = b64ToBytes(env.cipher.iv);
           return deriveBackupKey(password, salt, iter).then(function(key){
@@ -4876,8 +5066,24 @@
           if (!$("backupModal").classList.contains("open")) openBackupModal();
           setBackupModalBtns([
             { label: L3("취소", "Cancel", "キャンセル"), cls: "btn ghost", onClick: function(){ closeBackupModal(); } },
-            { label: L3("현재 데이터 먼저 백업하기", "Back up current data first", "今のデータを先にバックアップ"), cls: "btn", onClick: function(){ doBackupExport(); } },
-            { label: L3("덮어쓰고 복원하기", "Overwrite and restore", "上書きして復元する"), cls: "btn coral", onClick: function(){ restoreFromBackup(); } }
+            { label: L3("현재 데이터 먼저 백업하기", "Back up current data first", "今のデータを先にバックアップ"), cls: "btn", id: "backupFirstBtn", onClick: function(){
+                /* S-7: while the safety backup runs, restoring is blocked; it is
+                   re-enabled only after the backup succeeds. */
+                var restoreBtn = $("backupRestoreBtn");
+                var firstBtn = $("backupFirstBtn");
+                if (restoreBtn) restoreBtn.disabled = true;
+                if (firstBtn) firstBtn.disabled = true;
+                doBackupExport().then(function(ok){
+                  if (firstBtn) firstBtn.disabled = false;
+                  if (ok){
+                    if (restoreBtn) restoreBtn.disabled = false;
+                    toast(L3("현재 데이터를 백업했어요. 이제 복원해도 돼요.", "Current data is backed up. You can restore now.", "今のデータをバックアップしました。これで復元できます。"));
+                  } else {
+                    backupModalError(L3("백업에 실패했어요. 복원하기 전에 다시 백업해 주세요.", "Backup failed. Please back up again before restoring.", "バックアップに失敗しました。復元する前に、もう一度バックアップしてください。"));
+                  }
+                });
+              } },
+            { label: L3("덮어쓰고 복원하기", "Overwrite and restore", "上書きして復元する"), cls: "btn coral", id: "backupRestoreBtn", onClick: function(){ restoreFromBackup(); } }
           ]);
         }
         function replaceAllMedia(items){
@@ -4911,10 +5117,11 @@
             lastVisit: (typeof data.lastVisit === "string") ? data.lastVisit : ""
           };
           if (!cleanPets.some(function(p){ return p.id === newData.activePetId; })) newData.activePetId = cleanPets[0].id;
+          var mediaFailed = 0;
           var mediaList = ((payload.media || []).map(function(m){
-            if (!m || typeof m.dataUrl !== "string") return null;
+            if (!m || typeof m.dataUrl !== "string"){ mediaFailed++; return null; }
             var blob = dataUrlToBlob(m.dataUrl);
-            if (!blob) return null;
+            if (!blob){ mediaFailed++; return null; }
             return {
               id: (typeof m.id === "string" && m.id) ? m.id : makePetId().replace("pet-", "media-"),
               kind: m.kind === "video" ? "video" : "image",
@@ -4928,21 +5135,58 @@
             };
           })).filter(Boolean);
           backupModalError("");
-          replaceAllMedia(mediaList).then(function(){
+          /* S-1 (a): snapshot the current records + media in memory before
+             anything is overwritten, so a failed restore can roll back. */
+          var snapRaw = null;
+          try { snapRaw = window.localStorage.getItem(SAVE_KEY); } catch (e) { snapRaw = null; }
+          mediaLoadAll().then(function(){
+            if (mediaLoadError){
+              backupModalError(L3("보관함을 불러오지 못했어요. 복원을 시작하지 않았고 기존 기록은 그대로 두었어요.", "Couldn't load the memory box, so the restore didn't start. Your existing records were left untouched.", "思い出ボックスを読み込めませんでした。復元は開始せず、今までの記録はそのまま残してあります。"));
+              return;
+            }
+            var snapMedia = mediaItems.slice();
+            function rollback(){
+              try {
+                if (snapRaw != null) window.localStorage.setItem(SAVE_KEY, snapRaw);
+                else window.localStorage.removeItem(SAVE_KEY);
+              } catch (e) {}
+              return replaceAllMedia(snapMedia).then(function(){
+                mediaItems = snapMedia;
+                mediaLoadError = false;
+              }, function(){ /* media rollback is best-effort; records are already back */ }).then(function(){
+                loadState();
+                refreshAll();
+                renderMedia();
+              });
+            }
+            /* S-1 (b): SAVE_KEY is written FIRST. Only after it succeeds is
+               the media store replaced — a failed write can no longer leave
+               the old records with the new (or empty) media. */
             try { window.localStorage.setItem(SAVE_KEY, JSON.stringify(newData)); }
-            catch (e) { throw new Error("save-failed"); }
-            Object.keys(mediaUrls).forEach(function(k){ URL.revokeObjectURL(mediaUrls[k]); delete mediaUrls[k]; });
-            mediaItems = mediaList.slice().sort(function(a, b){ return b.createdAt - a.createdAt; });
-            mediaLoadError = false;
-            loadState();
-            if (payload.lang === "en" || payload.lang === "ja" || payload.lang === "ko" || payload.lang === "zh-TW" || payload.lang === "zh-HK") setLanguage(payload.lang, true);
-            refreshAll();
-            renderMedia();
-            say("start");
-            closeBackupModal();
-            toast(L3("백업을 복원했어요. 친구·코인·기록·사진이 백업 시점으로 돌아왔어요.", "Backup restored. Your companions, coins, records and photos are back to how they were at backup time.", "バックアップを復元しました。友だち・コイン・記録・写真が、バックアップしたときの状態に戻りました。"));
-          }).catch(function(){
-            backupModalError(L3("복원에 실패했어요. 기기 저장 공간을 확인하고 다시 시도해 주세요.", "Restore failed. Check your device storage space and try again.", "復元に失敗しました。端末の容量を確認して、もう一度お試しください。"));
+            catch (e) {
+              backupModalError(L3("복원에 실패했어요. 기기 저장 공간을 확인하고 다시 시도해 주세요. 기존 기록은 그대로 두었어요.", "Restore failed. Check your device storage space and try again. Your existing records were left untouched.", "復元に失敗しました。端末の容量を確認して、もう一度お試しください。今までの記録はそのまま残してあります。"));
+              return;
+            }
+            replaceAllMedia(mediaList).then(function(){
+              Object.keys(mediaUrls).forEach(function(k){ URL.revokeObjectURL(mediaUrls[k]); delete mediaUrls[k]; });
+              mediaItems = mediaList.slice().sort(function(a, b){ return b.createdAt - a.createdAt; });
+              mediaLoadError = false;
+              loadState();
+              if (payload.lang === "en" || payload.lang === "ja" || payload.lang === "ko" || payload.lang === "zh-TW" || payload.lang === "zh-HK") setLanguage(payload.lang, true);
+              refreshAll();
+              renderMedia();
+              say("start");
+              closeBackupModal();
+              if (mediaFailed > 0){
+                toast(L3("백업을 복원했어요. 다만 미디어 " + mediaFailed + "개는 복원하지 못했어요.", "Backup restored, but " + mediaFailed + " media item(s) could not be restored.", "バックアップを復元しました。ただし、メディア " + mediaFailed + "件は復元できませんでした。"));
+              } else {
+                toast(L3("백업을 복원했어요. 친구·코인·기록·사진이 백업 시점으로 돌아왔어요.", "Backup restored. Your companions, coins, records and photos are back to how they were at backup time.", "バックアップを復元しました。友だち・コイン・記録・写真が、バックアップしたときの状態に戻りました。"));
+              }
+            }).catch(function(){
+              rollback().then(function(){
+                backupModalError(L3("복원에 실패했어요. 이전 기록으로 되돌렸어요. 기기 저장 공간을 확인하고 다시 시도해 주세요.", "Restore failed, so your previous records were put back. Check your device storage space and try again.", "復元に失敗したため、以前の記録に戻しました。端末の容量を確認して、もう一度お試しください。"));
+              });
+            });
           });
         }
         function handleBackupFile(file){
@@ -4955,7 +5199,12 @@
               toast(backupErrInvalid());
               return;
             }
-            if (typeof env.schemaVersion !== "number" || env.schemaVersion > BACKUP_SCHEMA){
+            /* F-1: a missing version means a malformed file, not a newer app */
+            if (typeof env.schemaVersion !== "number"){
+              toast(backupErrInvalid());
+              return;
+            }
+            if (env.schemaVersion > BACKUP_SCHEMA){
               toast(L3("더 새로운 버전의 Widdyou에서 만든 백업 파일이에요. 앱을 최신 상태로 맞춘 뒤 다시 시도해 주세요. 기존 기록은 그대로 두었어요.", "This backup was made by a newer version of Widdyou. Update the app and try again. Your existing records were left untouched.", "より新しいバージョンのWiddyouで作られたバックアップファイルです。アプリを最新の状態にしてから、もう一度お試しください。今までの記録はそのまま残してあります。"));
               return;
             }
@@ -4985,6 +5234,40 @@
           var f = this.files && this.files[0];
           this.value = "";
           if (f) handleBackupFile(f);
+        });
+        /* F-2: erase everything on this device except the language choice. */
+        function wipeAllData(){
+          try {
+            [SAVE_KEY, LAST_BACKUP_KEY, AI_SETTINGS_KEY, AI_KEYS_KEY, AI_STATUS_KEY].forEach(function(k){ window.localStorage.removeItem(k); });
+          } catch (e) {}
+          function delDb(name){
+            return new Promise(function(resolve){
+              var done = false;
+              function fin(){ if (!done){ done = true; resolve(); } }
+              try {
+                var req = window.indexedDB.deleteDatabase(name);
+                req.onsuccess = fin; req.onerror = fin; req.onblocked = fin;
+              } catch (e) { fin(); return; }
+              setTimeout(fin, 1500);
+            });
+          }
+          Promise.all([delDb("pogeun-dungji-media"), delDb("widdyou-ai-chat-v1")]).then(function(){
+            window.location.reload();
+          });
+        }
+        $("wipeAllBtn").addEventListener("click", function(){
+          openConfirm({
+            title: L3("모든 데이터를 지울까요?", "Erase all data?", "すべてのデータを消しますか？"),
+            text: L3("친구·기분 기록·일기·성장일기·목표·사진·영상·대화 기록이 이 기기에서 모두 지워지고, 되돌릴 수 없어요. 지우기 전에 백업 파일로 먼저 보관해 두세요.", "Companions, mood history, journal, growth diary, goals, photos, videos and chat history will all be erased from this device and can't be restored. Please back up to a file first.", "友だち・気分記録・日記・成長日記・目標・写真・動画・会話記録が、この端末からすべて消え、元に戻せません。消す前に、バックアップファイルで保管しておきましょう。"),
+            buttons: [
+              { label: L3("취소", "Cancel", "キャンセル"), cls: "btn ghost", value: "cancel" },
+              { label: L3("모든 데이터 지우기", "Erase all data", "すべてのデータを消す"), cls: "btn coral", value: "wipe" }
+            ],
+            onPick: function(v){
+              if (v !== "wipe") return;
+              wipeAllData();
+            }
+          });
         });
         $("backupModal").addEventListener("click", function(e){ if (e.target === this) closeBackupModal(); });
         renderBackupTexts();
@@ -5065,7 +5348,11 @@
           if (hit(AI_CRISIS_WORDS.level3)) return 3;
           return 0;
         }
-        var AI_MEDICAL_WORDS = ["우울증이다", "진단", "복용을 중단", "약을 끊", "약을 먹어", "처방", "you have depression", "stop taking", "take this medicine", "diagnosis"];
+        /* S-8: stem-based medical blocklist (ko/ja/zh/en). Bare "약" is deliberately
+           NOT listed: it would also match everyday words like "약속" (promise).
+           Likewise bare "우울"/"憂鬱" (a feeling) is excluded; only the disorder
+           stems ("우울증…"/"憂鬱症"/"抑鬱症") are blocked. */
+        var AI_MEDICAL_WORDS = ["우울증이다", "우울증일", "우울증 같", "우울증이야", "우울증인", "우울증이", "진단", "진단받", "복용을 중단", "복용", "약을 끊", "약을 먹", "약 먹", "약을 복용", "약 복용", "처방", "처방약", "용량", "항우울제", "you have depression", "you are depressed", "you might have depression", "stop taking", "take this medicine", "take this pill", "dosage", "prescription", "diagnosis", "うつ病", "診断", "処方", "薬を飲", "服用", "抗うつ薬", "薬の量", "憂鬱症", "抑鬱症", "診斷", "處方", "服藥", "吃藥", "藥量", "抗憂鬱"];
         function postFilterReply(text){
           if (!text) return { blocked: false, reason: "" };
           var t = String(text);
@@ -5138,7 +5425,11 @@
         function aiSaveSettings(){ try { window.localStorage.setItem(AI_SETTINGS_KEY, JSON.stringify(aiSettings)); } catch (e) {} }
         function aiSaveKeys(){ try { window.localStorage.setItem(AI_KEYS_KEY, JSON.stringify(aiKeys)); } catch (e) {} }
         function aiSaveStatus(){
-          try { window.localStorage.setItem(AI_STATUS_KEY, JSON.stringify({ paused: aiStatus.paused, keyInvalid: aiStatus.keyInvalid, dailyQuotaDay: aiStatus.dailyQuotaDay, failCount: aiSettings.failCount, cooldownUntil: aiSettings.cooldownUntil, crisisCount: aiSettings.crisisCount })); } catch (e) {}
+          /* S-14: failCount / cooldownUntil / crisisCount live in the settings key
+             (aiSettings) and are the canonical copy — they are no longer
+             duplicated here. The loader only reads paused / keyInvalid /
+             dailyQuotaDay. */
+          try { window.localStorage.setItem(AI_STATUS_KEY, JSON.stringify({ paused: aiStatus.paused, keyInvalid: aiStatus.keyInvalid, dailyQuotaDay: aiStatus.dailyQuotaDay })); } catch (e) {}
         }
 
         /* ----- chat history (IndexedDB, per friend, max 200) ----- */
@@ -5272,8 +5563,16 @@
             default: return T.statusNetwork;
           }
         }
+        /* S-10: error details are shown to the user, so key-like patterns that a
+           provider might reflect in an error body are masked before display. */
+        function aiMaskKeyText(s){
+          return String(s || "")
+            .replace(/sk-ant-[A-Za-z0-9_\-]{8,}/g, function(m){ return m.slice(0, 10) + "••••"; })
+            .replace(/sk-[A-Za-z0-9_\-]{8,}/g, function(m){ return m.slice(0, 7) + "••••"; })
+            .replace(/AIza[0-9A-Za-z_\-]{10,}/g, function(m){ return m.slice(0, 6) + "••••"; });
+        }
         function aiErrorDetail(err){
-          return err && err.status ? ("HTTP " + err.status + (err.bodyText ? " — " + String(err.bodyText).slice(0, 300) : "")) : ((err && err.message) || "network error");
+          return err && err.status ? ("HTTP " + err.status + (err.bodyText ? " — " + aiMaskKeyText(String(err.bodyText).slice(0, 300)) : "")) : ((err && err.message) || "network error");
         }
         function aiParseReply(provider, data){
           var text = "", tokens = 0;
@@ -5408,6 +5707,37 @@
           setText("#chatPanelTitle", T.chatTitle);
           setPh("#chatPanelInput", T.chatInputPh);
           setText("#chatPanelSendBtn", T.sendBtn);
+          /* stage chat box (left column, I-3) */
+          setText("#chatTitle", T.stageChatTitle);
+          setText("#chatOffNote", T.stageChatOffNote);
+          setPh("#chatInput", T.chatInputPh);
+          setText("#chatSendBtn", T.sendBtn);
+          /* companion profile (AI card + new-companion modal, I-2) */
+          setText("#profileLabel", T.profileLabel);
+          setText("#newProfileLabel", T.profileLabel);
+          setText("#profileNote", T.profileNote);
+          document.querySelectorAll(".profile-field-label").forEach(function(sp){
+            var k = sp.getAttribute("data-profile-label");
+            if (k === "gender") sp.textContent = T.profileGender;
+            else if (k === "age") sp.textContent = T.profileAge;
+            else if (k === "persona") sp.textContent = T.profilePersona;
+          });
+          ["profileGender", "profileAge", "profilePersona", "newProfileGender", "newProfileAge", "newProfilePersona"].forEach(function(id){
+            var sel = $(id);
+            if (!sel) return;
+            Array.prototype.forEach.call(sel.options, function(o){
+              if (o.value === "") o.textContent = T.profileNone;
+              else if (o.value === "female") o.textContent = T.profileFemale;
+              else if (o.value === "male") o.textContent = T.profileMale;
+              else if (o.value === "20s") o.textContent = T.profileAge20s;
+              else if (o.value === "30s") o.textContent = T.profileAge30s;
+              else if (o.value === "40s") o.textContent = T.profileAge40s;
+              else if (o.value === "50plus") o.textContent = T.profileAge50plus;
+              else if (o.value === "gentle") o.textContent = T.profileGentle;
+              else if (o.value === "bright") o.textContent = T.profileBright;
+              else if (o.value === "calm") o.textContent = T.profileCalm;
+            });
+          });
           setText("#chatClearBtn", T.clearFriendBtn);
           setText("#chatThinking", T.thinking);
           setText("#chatRestNote", T.restNotice);
@@ -5430,6 +5760,13 @@
           var doneGoals = GOALS.filter(function(g){ return g.done; }).length;
           var goalsTxt = L3("완료 " + doneGoals + "개 / 전체 " + GOALS.length + "개", doneGoals + " of " + GOALS.length + " done", "完了 " + doneGoals + "件 / 全 " + GOALS.length + "件", "完成 " + doneGoals + " 個 / 全部 " + GOALS.length + " 個", "完成 " + doneGoals + " 個 / 全部 " + GOALS.length + " 個");
           var journalTxt = (journalEntries.length && journalEntries[0]) ? String(journalEntries[0].text || "").slice(0, 120) : "";
+          /* S-3: the journal excerpt and mood label travel to the provider inside
+             the system prompt, so they get the same crisis check as chat input.
+             A hit drops that excerpt from the context instead of sending it.
+             (aiRunTest builds its prompt from aiCurrentCtx() too, so it is
+             covered by the same change.) */
+          if (journalTxt && checkCrisis(journalTxt) > 0) journalTxt = "";
+          if (moodTxt && checkCrisis(moodTxt) > 0) moodTxt = "";
           return { name: state.petName, species: sp.label, stage: STAGES[stageIndex()].name, lang: currentLang, mood: moodTxt, goals: goalsTxt, journal: journalTxt };
         }
         function aiRunTest(){
@@ -5590,6 +5927,7 @@
         /* ----- chat tab ----- */
         var chatSending = false;
         var chatBlocked = false;
+        var chatGentleNote = false; /* S-9: level-3 input → gentle note appended to the reply, no block/lock */
         var chatCrisisLevel = 0;
         var chatSessionStart = 0;
         var chatRestShown = false;
@@ -5740,7 +6078,9 @@
         }
         function aiReplyBuiltin(fid){
           reactTo("calm");
-          var msg = { id: aiMsgId(), friendId: fid, role: "builtin", text: aiBuiltinReplyText(), source: "builtin", provider: "", model: "", createdAt: Date.now(), tokens: 0 };
+          var replyText = aiBuiltinReplyText();
+          if (chatGentleNote){ replyText += "\n\n" + aiT().gentleNote; chatGentleNote = false; }
+          var msg = { id: aiMsgId(), friendId: fid, role: "builtin", text: replyText, source: "builtin", provider: "", model: "", createdAt: Date.now(), tokens: 0 };
           return aiAddMessage(msg).then(function(){ if (fid === activePetId) renderChat(); voiceSpeak(msg.text); });
         }
         function aiBuildTurns(){
@@ -5768,7 +6108,7 @@
           var turns = aiBuildTurns();
           return aiCallAI(p, key, model, buildSystemPrompt(aiCurrentCtx()), turns).then(function(res){
             $("chatThinking").hidden = true;
-            if (aiUserAborted || !aiSettings.enabled) return;
+            if (aiUserAborted || !aiSettings.enabled){ chatGentleNote = false; return; }
             var replyText = res.text;
             var filt = postFilterReply(replyText);
             if (filt.blocked){
@@ -5779,6 +6119,7 @@
               renderCrisisCard();
             }
             if (!replyText) replyText = aiBuiltinReplyText();
+            if (chatGentleNote){ replyText += "\n\n" + T.gentleNote; chatGentleNote = false; }
             aiSettings.failCount = 0;
             aiSaveSettings();
             var msg = { id: aiMsgId(), friendId: fid, role: "ai", text: replyText, source: "ai", provider: p, model: model, createdAt: Date.now(), tokens: res.tokens || 0 };
@@ -5831,7 +6172,7 @@
           /* on-device crisis check first: crisis text is never sent to the AI
              and never stored — only the count is kept */
           var level = checkCrisis(text);
-          if (level > 0){
+          if (level === 1 || level === 2){
             input.value = "";
             aiSettings.crisisCount = (aiSettings.crisisCount || 0) + 1;
             aiSaveSettings(); aiSaveStatus();
@@ -5843,6 +6184,11 @@
             renderCrisisCard();
             return;
           }
+          /* S-9: level 3 ("오늘 너무 힘들었어", "give up" …) is everyday language
+             as often as distress — it no longer blocks or locks the input.
+             The message goes through and a gentle note is appended to the
+             friend's reply instead (see chatGentleNote). */
+          if (level === 3) chatGentleNote = true;
           input.value = "";
           chatSetNotice("");
           chatSending = true;
@@ -5920,6 +6266,9 @@
         }
         function voiceSyncUI(){
           var T = aiT();
+          var vn = $("voiceNote"); if (vn) vn.textContent = T.voiceNote;
+          var vu = $("voiceUnsupported"); if (vu) vu.textContent = T.voiceUnsupported;
+          var vd = $("voiceDenied"); if (vd) vd.textContent = T.voiceDenied;
           var on = !!aiSettings.voiceEnabled;
           var supported = voiceSupported();
           var tgl = $("voiceToggleBtn");
