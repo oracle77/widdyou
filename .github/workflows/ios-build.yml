@@ -1,0 +1,106 @@
+# Widdyou iOS — unsigned build check (no signing, no store upload)
+# Runs on the free macOS runner of this PUBLIC repo (oracle77/widdyou).
+# Linux cannot build Xcode projects, so this is the build verification path.
+#
+# What it proves: the Capacitor iOS project (app/ios) compiles for both
+# the iOS Simulator and a real device slice, with the bundled www/ web app.
+# What it does NOT do: sign, archive for distribution, or upload anywhere.
+# An unsigned .app cannot be installed on a physical iPhone.
+#
+# To turn this into a signed TestFlight/App Store build, see
+# app/ios/SIGNING.md — that is the user's part (Apple Developer account,
+# certificate + provisioning profile as repo secrets). Do NOT commit
+# certificates or profiles to the repo.
+
+name: iOS build (unsigned)
+
+on:
+  push:
+    paths:
+      - "app/**"
+      - ".github/workflows/ios-build.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - ".github/workflows/ios-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build iOS app (simulator + device slice, unsigned)
+    runs-on: macos-15
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Show Xcode version
+        run: |
+          ls -d /Applications/Xcode_*.app 2>/dev/null || true
+          xcodebuild -version
+          swift --version
+
+      - name: Install JS dependencies
+        working-directory: app
+        run: npm ci
+
+      # Regenerates app/www/ from the repo-root index.html + fonts/ (the
+      # single source of truth — web code is never edited in app/) and runs
+      # `npx cap sync` (copies web assets into ios/App/App/public).
+      - name: Sync web assets into the native projects
+        working-directory: app
+        run: ./scripts/sync-web.sh
+
+      - name: Verify synced web assets
+        working-directory: app
+        run: |
+          test -f ios/App/App/public/index.html
+          test -d ios/App/App/public/fonts
+          grep -c "pogeun-dungji-" ios/App/App/public/index.html
+
+      # Simulator build — the main unsigned verification. Uses the project
+      # target (not a scheme) because Capacitor does not ship a shared scheme.
+      - name: Build for iOS Simulator (unsigned)
+        working-directory: app
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -target App \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      # Device-slice build — proves the arm64 device binary also compiles
+      # (SPM deps, architectures, asset catalog incl. AppIcon). Still
+      # unsigned: the resulting .app cannot be installed on a phone.
+      - name: Build for device SDK (unsigned, compile check only)
+        working-directory: app
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -target App \
+            -sdk iphoneos \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Upload simulator .app (unsigned, for inspection only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Widdyou-simulator-app-unsigned
+          path: ~/Library/Developer/Xcode/DerivedData/App-*/Build/Products/Debug-iphonesimulator/App.app
+          if-no-files-found: warn
+          retention-days: 7
